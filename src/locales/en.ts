@@ -1,0 +1,63 @@
+import { Translations, plural } from './types';
+
+const L = 'en';
+
+export const en: Translations = {
+  commandOpenPicker: 'Open icon picker for current note',
+
+  menuAddIcon: 'Add icon',
+  menuChangeIcon: 'Change icon',
+
+  pickerSearchPlaceholder: 'Search emojis and icons…',
+  pickerTabEmoji: 'Emoji',
+  pickerTabIcons: 'Icons',
+  pickerRemove: 'Remove',
+  pickerNoEmoji: 'No matching emoji found',
+  pickerNoIcons: 'No matching icons found',
+  pickerIconsHint: (shown, total) =>
+    `Showing ${shown} of ${total} icons — type to search for more`,
+
+  categories: {
+    smileys_people: 'Smileys & People',
+    animals_nature: 'Animals & Nature',
+    food_drink: 'Food & Drink',
+    travel_places: 'Travel & Places',
+    activities: 'Activities',
+    objects: 'Objects',
+    symbols: 'Symbols',
+    flags: 'Flags',
+  },
+
+  placeholderAddIcon: 'Add icon',
+
+  settingsFrontmatterKeyName: 'Frontmatter property key',
+  settingsFrontmatterKeyDesc:
+    'The YAML frontmatter property where the note icon is stored (e.g. icon: "🚀" or icon: "lucide-rocket").',
+  settingsIconSizeName: 'Icon size',
+  settingsIconSizeDesc:
+    'Size of the icon displayed above the note title, in pixels.',
+  settingsHoverName: 'Show "Add icon" button on hover only',
+  settingsHoverDesc:
+    'When enabled, the "Add icon" button above the note title stays hidden until you hover over the title area (desktop only).',
+  settingsExplorerName: 'Show icons in file explorer',
+  settingsExplorerDesc: 'Display the note icons in the file explorer sidebar.',
+  settingsTabsName: 'Show icons in tab headers',
+  settingsTabsDesc: 'Display the note icons in the tab headers.',
+  settingsHidePropName: 'Hide icon property on the page',
+  settingsHidePropDesc:
+    "Hide the icon frontmatter property from the note's Properties view, so it does not clutter the page.",
+  settingsMigrateName: 'Migrate existing notes when the key changes',
+  settingsMigrateDesc:
+    'When ON, renaming the property key above renames the property in every note that uses the old key (icon values are preserved). When OFF, the new key applies only to future changes and existing properties are left untouched.',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ ${count} ${plural(L, count, {
+      one: 'note currently uses',
+      other: 'notes currently use',
+    })} “${key}” and would be modified if you rename the key.`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: renamed "${oldKey}" → "${newKey}" in ${count} ${plural(L, count, {
+      one: 'file',
+      other: 'files',
+    })}.`,
+};

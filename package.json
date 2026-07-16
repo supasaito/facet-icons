@@ -1,0 +1,25 @@
+{
+	"name": "facet-icons",
+	"version": "1.0.0",
+	"description": "Custom icons and emojis for Obsidian notes, file explorer, and tabs",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "bun run bun-build.ts --watch",
+		"build": "tsc -noEmit -skipLibCheck && bun run bun-build.ts"
+	},
+	"keywords": [
+		"obsidian",
+		"plugin",
+		"icons",
+		"emoji"
+	],
+	"author": "Supasaito",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^22.15.17",
+		"esbuild": "0.25.5",
+		"obsidian": "latest",
+		"typescript": "^5.8.3"
+	}
+}

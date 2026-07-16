@@ -1,0 +1,297 @@
+/* =========================================================================
+   Note title icon
+   ========================================================================= */
+.facet-icon-container {
+  display: flex;
+  align-items: center;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.facet-icon-view {
+  font-size: var(--facet-icon-size, 40px);
+  width: var(--facet-icon-size, 40px);
+  height: var(--facet-icon-size, 40px);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  user-select: none;
+}
+
+.facet-icon-view svg {
+  width: 100%;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+/* "Add icon" placeholder — mirrors Obsidian's subtle text buttons. */
+/* Scoped under the container so it beats Obsidian's `button:not(.clickable-icon)`
+   chrome (background + --input-shadow) without !important. */
+.facet-icon-container .facet-icon-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  padding: var(--size-4-1) var(--size-4-2);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  /* Muted by default, saturates only on direct hover. */
+  opacity: 0.5;
+  transition: opacity 0.15s ease;
+}
+
+/* Kill the default button shadow in both rest and hover states. */
+.facet-icon-container .facet-icon-placeholder,
+.facet-icon-container .facet-icon-placeholder:hover {
+  box-shadow: none;
+}
+
+.facet-icon-container .facet-icon-placeholder:hover {
+  opacity: 1;
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* Hover-only mode: fully hidden until the icon line itself is hovered. */
+.facet-icon-container.facet-hover-mode .facet-icon-placeholder {
+  opacity: 0;
+}
+
+.facet-icon-container.facet-hover-mode:hover .facet-icon-placeholder {
+  opacity: 0.5;
+}
+
+.facet-icon-container.facet-hover-mode .facet-icon-placeholder:hover {
+  opacity: 1;
+}
+
+/* On mobile there is no hover, so keep the button softly visible. */
+.is-phone .facet-icon-container.facet-hover-mode .facet-icon-placeholder {
+  opacity: 0.5;
+}
+
+/* =========================================================================
+   File explorer icons
+   ========================================================================= */
+.facet-has-custom-icon .nav-file-title-icon,
+.facet-has-custom-icon .nav-folder-title-icon {
+  display: none;
+}
+
+.facet-explorer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  /* Layout box stays at 1em (like the emoji) so the row height never grows. */
+  width: 1.2em;
+  height: 1em;
+  margin-right: var(--size-2-2);
+  font-size: 1em;
+  line-height: 1;
+  /* Let a slightly larger svg spill out without affecting layout height. */
+  overflow: visible;
+}
+
+.facet-explorer-icon svg {
+  /* Bumped above 1em so the stroke icon reads at the same weight as an emoji;
+     centered via the flex container, so it isn't stuck to the top. */
+  width: 1em;
+  height: 1em;
+  transform: translateY(2px);
+  color: var(--text-muted);
+}
+
+/* =========================================================================
+   Tab header icons
+   ========================================================================= */
+/* The tab icon slot is hidden by default in horizontal tabs. Obsidian's hiding
+   rule is highly specific, so we match its specificity (as Make.md does) to
+   force the slot visible whenever we've placed a custom icon there. */
+.workspace .mod-root .workspace-tab-header .workspace-tab-header-inner-icon.facet-tab-overridden {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.workspace-tab-header-inner-icon.facet-tab-emoji {
+  font-size: var(--icon-s, 16px);
+}
+
+.workspace-tab-header-inner-icon.facet-tab-overridden svg {
+  width: var(--icon-s, 16px);
+  height: var(--icon-s, 16px);
+}
+
+/* =========================================================================
+   Icon picker modal
+   ========================================================================= */
+.facet-icon-picker-modal {
+  width: 480px;
+  max-width: 90vw;
+}
+
+/* Hide the default close button — it overlaps the search field.
+   The modal still closes via Esc or clicking outside. */
+.facet-icon-picker-modal .modal-close-button {
+  display: none;
+}
+
+.facet-icon-picker-modal .search-input-container {
+  width: 100%;
+}
+
+.facet-picker-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  margin: var(--size-4-3) 0;
+}
+
+.facet-picker-tabs {
+  display: flex;
+  gap: var(--size-4-2);
+}
+
+.facet-picker-grid {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: var(--size-4-1);
+}
+
+/* Emoji layout */
+.facet-picker-section+.facet-picker-section {
+  margin-top: var(--size-4-4);
+}
+
+.facet-picker-section-title {
+  font-size: var(--font-smaller);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: var(--size-4-2);
+}
+
+.facet-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  gap: var(--size-2-1);
+}
+
+.facet-icon-picker-modal .facet-emoji-btn {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.35em;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.facet-icon-picker-modal .facet-emoji-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* Lucide layout */
+.facet-lucide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: var(--size-4-2);
+}
+
+.facet-icon-picker-modal .facet-lucide-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4-1);
+  padding: var(--size-4-2) var(--size-4-1);
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.facet-icon-picker-modal .facet-lucide-btn:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+}
+
+.facet-emoji-btn.is-selected,
+.facet-lucide-btn.is-selected {
+  border: 1px solid var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}
+
+.facet-lucide-btn-icon {
+  width: var(--icon-l, 20px);
+  height: var(--icon-l, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Remove the inline baseline so the svg isn't nudged upward. */
+  line-height: 0;
+}
+
+.facet-lucide-btn-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateY(2px);
+  color: var(--text-muted);
+}
+
+.facet-lucide-btn:hover .facet-lucide-btn-icon svg {
+  color: var(--text-normal);
+}
+
+.facet-lucide-btn-label {
+  max-width: 100%;
+  font-size: var(--font-smallest);
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Empty / hint states */
+.facet-picker-empty,
+.facet-picker-hint {
+  color: var(--text-muted);
+  text-align: center;
+  font-size: var(--font-ui-small);
+}
+
+.facet-picker-empty {
+  padding: var(--size-4-8) 0;
+}
+
+.facet-picker-hint {
+  padding-top: var(--size-4-3);
+}
+
+/* =========================================================================
+   Settings
+   ========================================================================= */
+.facet-settings-warning {
+  display: inline-block;
+  margin-top: var(--size-2-3);
+  color: var(--text-warning, var(--text-error));
+  font-weight: var(--font-medium);
+}

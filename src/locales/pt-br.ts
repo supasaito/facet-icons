@@ -1,0 +1,65 @@
+import { LocaleStrings, plural } from './types';
+
+const L = 'pt-BR';
+
+export const ptBR: LocaleStrings = {
+  commandOpenPicker: 'Abrir o seletor de ícones para a nota atual',
+
+  menuAddIcon: 'Adicionar ícone',
+  menuChangeIcon: 'Alterar ícone',
+
+  pickerSearchPlaceholder: 'Pesquisar emojis e ícones…',
+  pickerTabEmoji: 'Emoji',
+  pickerTabIcons: 'Ícones',
+  pickerRemove: 'Remover',
+  pickerNoEmoji: 'Nenhum emoji encontrado',
+  pickerNoIcons: 'Nenhum ícone encontrado',
+  pickerIconsHint: (shown, total) =>
+    `${shown} de ${total} ícones — digite para buscar mais`,
+
+  categories: {
+    smileys_people: 'Emojis e pessoas',
+    animals_nature: 'Animais e natureza',
+    food_drink: 'Comida e bebida',
+    travel_places: 'Viagens e lugares',
+    activities: 'Atividades',
+    objects: 'Objetos',
+    symbols: 'Símbolos',
+    flags: 'Bandeiras',
+  },
+
+  placeholderAddIcon: 'Adicionar ícone',
+
+  settingsFrontmatterKeyName: 'Chave da propriedade do frontmatter',
+  settingsFrontmatterKeyDesc:
+    'A propriedade do frontmatter YAML onde o ícone da nota é armazenado (ex.: icon: "🚀" ou icon: "lucide-rocket").',
+  settingsIconSizeName: 'Tamanho do ícone',
+  settingsIconSizeDesc: 'Tamanho do ícone exibido acima do título da nota, em pixels.',
+  settingsHoverName: 'Mostrar o botão «Adicionar ícone» apenas ao passar o mouse',
+  settingsHoverDesc:
+    'Quando ativado, o botão «Adicionar ícone» acima do título fica oculto até você passar o mouse sobre a área do título (apenas desktop).',
+  settingsExplorerName: 'Mostrar ícones no gerenciador de arquivos',
+  settingsExplorerDesc: 'Exibir os ícones das notas na barra lateral de arquivos.',
+  settingsTabsName: 'Mostrar ícones nas abas',
+  settingsTabsDesc: 'Exibir os ícones das notas nos títulos das abas.',
+  settingsHidePropName: 'Ocultar a propriedade do ícone na página',
+  settingsHidePropDesc:
+    'Oculta a propriedade do ícone da exibição de Propriedades da nota, para não poluir a página.',
+  settingsMigrateName: 'Migrar as notas existentes ao mudar a chave',
+  settingsMigrateDesc:
+    'Quando LIGADO, renomear a chave acima renomeia a propriedade em todas as notas que usam a chave antiga (os valores dos ícones são preservados). Quando DESLIGADO, a nova chave se aplica apenas a alterações futuras e as propriedades existentes não são alteradas.',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ ${count} ${plural(L, count, {
+      one: 'nota usa',
+      other: 'notas usam',
+    })} atualmente «${key}» e ${plural(L, count, {
+      one: 'seria modificada',
+      other: 'seriam modificadas',
+    })} se você renomear a chave.`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: «${oldKey}» → «${newKey}» renomeado em ${count} ${plural(L, count, {
+      one: 'arquivo',
+      other: 'arquivos',
+    })}.`,
+};

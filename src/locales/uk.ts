@@ -1,0 +1,71 @@
+import { LocaleStrings, plural } from './types';
+
+const L = 'uk';
+
+export const uk: LocaleStrings = {
+  commandOpenPicker: 'Відкрити вибір іконки для поточної нотатки',
+
+  menuAddIcon: 'Додати іконку',
+  menuChangeIcon: 'Змінити іконку',
+
+  pickerSearchPlaceholder: 'Пошук емодзі та іконок…',
+  pickerTabEmoji: 'Емодзі',
+  pickerTabIcons: 'Іконки',
+  pickerRemove: 'Прибрати',
+  pickerNoEmoji: 'Відповідних емодзі не знайдено',
+  pickerNoIcons: 'Відповідних іконок не знайдено',
+  pickerIconsHint: (shown, total) =>
+    `Показано ${shown} з ${total} іконок — почніть вводити для пошуку`,
+
+  categories: {
+    smileys_people: 'Смайли та люди',
+    animals_nature: 'Тварини та природа',
+    food_drink: 'Їжа та напої',
+    travel_places: 'Подорожі та місця',
+    activities: 'Активності',
+    objects: 'Об’єкти',
+    symbols: 'Символи',
+    flags: 'Прапори',
+  },
+
+  placeholderAddIcon: 'Додати іконку',
+
+  settingsFrontmatterKeyName: 'Ключ властивості у frontmatter',
+  settingsFrontmatterKeyDesc:
+    'Властивість YAML-frontmatter, у якій зберігається іконка нотатки (наприклад, icon: "🚀" або icon: "lucide-rocket").',
+  settingsIconSizeName: 'Розмір іконки',
+  settingsIconSizeDesc: 'Розмір іконки над заголовком нотатки, у пікселях.',
+  settingsHoverName: 'Показувати кнопку «Додати іконку» лише під час наведення',
+  settingsHoverDesc:
+    'Якщо ввімкнено, кнопка «Додати іконку» над заголовком прихована, доки ви не наведете курсор на область заголовка (лише для комп’ютера).',
+  settingsExplorerName: 'Показувати іконки у файловому провіднику',
+  settingsExplorerDesc: 'Показувати іконки нотаток на бічній панелі файлів.',
+  settingsTabsName: 'Показувати іконки у вкладках',
+  settingsTabsDesc: 'Показувати іконки нотаток у заголовках вкладок.',
+  settingsHidePropName: 'Приховати властивість іконки на сторінці',
+  settingsHidePropDesc:
+    'Приховує властивість іконки з подання «Властивості» нотатки, щоб не захаращувати сторінку.',
+  settingsMigrateName: 'Мігрувати наявні нотатки під час зміни ключа',
+  settingsMigrateDesc:
+    'Якщо УВІМКНЕНО — перейменування ключа вище перейменує властивість у всіх нотатках, де використовується старий ключ (значення іконок зберігаються). Якщо ВИМКНЕНО — новий ключ діє лише на майбутні зміни, а наявні властивості не змінюються.',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ ${count} ${plural(L, count, {
+      one: 'нотатка використовує',
+      few: 'нотатки використовують',
+      many: 'нотаток використовують',
+      other: 'нотаток використовують',
+    })} «${key}» і ${plural(L, count, {
+      one: 'буде змінена',
+      few: 'будуть змінені',
+      many: 'будуть змінені',
+      other: 'будуть змінені',
+    })} після перейменування ключа.`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: перейменовано «${oldKey}» → «${newKey}» у ${count} ${plural(L, count, {
+      one: 'файлі',
+      few: 'файлах',
+      many: 'файлах',
+      other: 'файлах',
+    })}.`,
+};

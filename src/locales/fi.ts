@@ -1,0 +1,65 @@
+import { LocaleStrings, plural } from './types';
+
+const L = 'fi';
+
+export const fi: LocaleStrings = {
+  commandOpenPicker: 'Avaa kuvakevalitsin nykyiselle muistiinpanolle',
+
+  menuAddIcon: 'Lisää kuvake',
+  menuChangeIcon: 'Vaihda kuvake',
+
+  pickerSearchPlaceholder: 'Hae emojeja ja kuvakkeita…',
+  pickerTabEmoji: 'Emoji',
+  pickerTabIcons: 'Kuvakkeet',
+  pickerRemove: 'Poista',
+  pickerNoEmoji: 'Vastaavia emojeja ei löytynyt',
+  pickerNoIcons: 'Vastaavia kuvakkeita ei löytynyt',
+  pickerIconsHint: (shown, total) =>
+    `${shown}/${total} kuvaketta — kirjoita hakeaksesi lisää`,
+
+  categories: {
+    smileys_people: 'Hymiöt ja ihmiset',
+    animals_nature: 'Eläimet ja luonto',
+    food_drink: 'Ruoka ja juoma',
+    travel_places: 'Matkailu ja paikat',
+    activities: 'Aktiviteetit',
+    objects: 'Esineet',
+    symbols: 'Symbolit',
+    flags: 'Liput',
+  },
+
+  placeholderAddIcon: 'Lisää kuvake',
+
+  settingsFrontmatterKeyName: 'Frontmatter-ominaisuuden avain',
+  settingsFrontmatterKeyDesc:
+    'YAML-frontmatter-ominaisuus, johon muistiinpanon kuvake tallennetaan (esim. icon: "🚀" tai icon: "lucide-rocket").',
+  settingsIconSizeName: 'Kuvakkeen koko',
+  settingsIconSizeDesc: 'Muistiinpanon otsikon yläpuolella näkyvän kuvakkeen koko pikseleinä.',
+  settingsHoverName: 'Näytä "Lisää kuvake" vain osoittaessa',
+  settingsHoverDesc:
+    'Kun käytössä, otsikon yläpuolella oleva "Lisää kuvake" -painike pysyy piilossa, kunnes viet osoittimen otsikkoalueen päälle (vain tietokone).',
+  settingsExplorerName: 'Näytä kuvakkeet tiedostoselaimessa',
+  settingsExplorerDesc: 'Näytä muistiinpanojen kuvakkeet tiedostoselaimen sivupalkissa.',
+  settingsTabsName: 'Näytä kuvakkeet välilehdissä',
+  settingsTabsDesc: 'Näytä muistiinpanojen kuvakkeet välilehtien otsikoissa.',
+  settingsHidePropName: 'Piilota kuvakeominaisuus sivulta',
+  settingsHidePropDesc:
+    'Piilottaa kuvakeominaisuuden muistiinpanon Ominaisuudet-näkymästä, jotta sivu pysyy siistinä.',
+  settingsMigrateName: 'Siirrä olemassa olevat muistiinpanot avaimen vaihtuessa',
+  settingsMigrateDesc:
+    'Kun PÄÄLLÄ, avaimen uudelleennimeäminen yllä nimeää ominaisuuden uudelleen kaikissa muistiinpanoissa, jotka käyttävät vanhaa avainta (kuvakearvot säilytetään). Kun POIS, uusi avain koskee vain tulevia muutoksia, eikä olemassa oleviin ominaisuuksiin kosketa.',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ ${count} ${plural(L, count, {
+      one: 'muistiinpano käyttää',
+      other: 'muistiinpanoa käyttää',
+    })} tällä hetkellä avainta "${key}", ja ${plural(L, count, {
+      one: 'se muuttuu',
+      other: 'ne muuttuvat',
+    })}, jos nimeät avaimen uudelleen.`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: nimettiin "${oldKey}" → "${newKey}" ${count} ${plural(L, count, {
+      one: 'tiedostossa',
+      other: 'tiedostossa',
+    })}.`,
+};

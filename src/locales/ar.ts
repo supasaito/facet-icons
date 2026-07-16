@@ -1,0 +1,70 @@
+import { LocaleStrings, plural } from './types';
+
+const L = 'ar';
+
+export const ar: LocaleStrings = {
+  commandOpenPicker: 'فتح مُنتقي الأيقونات للملاحظة الحالية',
+
+  menuAddIcon: 'إضافة أيقونة',
+  menuChangeIcon: 'تغيير الأيقونة',
+
+  pickerSearchPlaceholder: 'ابحث عن الرموز التعبيرية والأيقونات…',
+  pickerTabEmoji: 'رموز تعبيرية',
+  pickerTabIcons: 'أيقونات',
+  pickerRemove: 'إزالة',
+  pickerNoEmoji: 'لم يُعثر على رموز تعبيرية مطابقة',
+  pickerNoIcons: 'لم يُعثر على أيقونات مطابقة',
+  pickerIconsHint: (shown, total) =>
+    `عرض ${shown} من ${total} أيقونة — اكتب للبحث عن المزيد`,
+
+  categories: {
+    smileys_people: 'الوجوه والأشخاص',
+    animals_nature: 'الحيوانات والطبيعة',
+    food_drink: 'الطعام والشراب',
+    travel_places: 'السفر والأماكن',
+    activities: 'الأنشطة',
+    objects: 'الأشياء',
+    symbols: 'الرموز',
+    flags: 'الأعلام',
+  },
+
+  placeholderAddIcon: 'إضافة أيقونة',
+
+  settingsFrontmatterKeyName: 'مفتاح خاصية الـ frontmatter',
+  settingsFrontmatterKeyDesc:
+    'خاصية YAML frontmatter التي تُخزَّن فيها أيقونة الملاحظة (مثل icon: "🚀" أو icon: "lucide-rocket").',
+  settingsIconSizeName: 'حجم الأيقونة',
+  settingsIconSizeDesc: 'حجم الأيقونة المعروضة فوق عنوان الملاحظة، بالبكسل.',
+  settingsHoverName: 'إظهار زر «إضافة أيقونة» عند التمرير فقط',
+  settingsHoverDesc:
+    'عند التفعيل، يبقى زر «إضافة أيقونة» فوق العنوان مخفيًا حتى تمرّر المؤشر فوق منطقة العنوان (سطح المكتب فقط).',
+  settingsExplorerName: 'إظهار الأيقونات في مستكشف الملفات',
+  settingsExplorerDesc: 'عرض أيقونات الملاحظات في الشريط الجانبي لمستكشف الملفات.',
+  settingsTabsName: 'إظهار الأيقونات في عناوين التبويبات',
+  settingsTabsDesc: 'عرض أيقونات الملاحظات في عناوين التبويبات.',
+  settingsHidePropName: 'إخفاء خاصية الأيقونة في الصفحة',
+  settingsHidePropDesc:
+    'يُخفي خاصية الأيقونة من عرض «الخصائص» للملاحظة كي لا تزدحم الصفحة.',
+  settingsMigrateName: 'ترحيل الملاحظات الحالية عند تغيير المفتاح',
+  settingsMigrateDesc:
+    'عند التفعيل، تؤدي إعادة تسمية المفتاح أعلاه إلى إعادة تسمية الخاصية في كل ملاحظة تستخدم المفتاح القديم (تُحفَظ قيم الأيقونات). عند الإيقاف، ينطبق المفتاح الجديد على التغييرات المستقبلية فقط ولا تُمَس الخصائص الحالية.',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ يستخدم «${key}» حاليًا ${count} ${plural(L, count, {
+      zero: 'ملاحظة',
+      one: 'ملاحظة',
+      two: 'ملاحظتين',
+      few: 'ملاحظات',
+      many: 'ملاحظة',
+      other: 'ملاحظة',
+    })} وسيتم تعديلها عند إعادة تسمية المفتاح.`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: أُعيدت تسمية «${oldKey}» ← «${newKey}» في ${count} ${plural(L, count, {
+      zero: 'ملف',
+      one: 'ملف',
+      two: 'ملفين',
+      few: 'ملفات',
+      many: 'ملفًا',
+      other: 'ملف',
+    })}.`,
+};

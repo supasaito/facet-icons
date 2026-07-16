@@ -1,0 +1,10 @@
+{
+	"id": "facet-icons",
+	"name": "Facet Icons",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Add custom emojis and Lucide icons to your notes, sidebar, and tab headers. Fast, simple, keeps Obsidian's native look, and fully localized.",
+	"author": "Supasaito",
+	"authorUrl": "https://supasaito.com",
+	"isDesktopOnly": false
+}

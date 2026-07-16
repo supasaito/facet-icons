@@ -1,0 +1,66 @@
+import { LocaleStrings, plural } from './types';
+
+const L = 'de';
+
+export const de: LocaleStrings = {
+  commandOpenPicker: 'Symbolauswahl für aktuelle Notiz öffnen',
+
+  menuAddIcon: 'Symbol hinzufügen',
+  menuChangeIcon: 'Symbol ändern',
+
+  pickerSearchPlaceholder: 'Emojis und Symbole suchen…',
+  pickerTabEmoji: 'Emoji',
+  pickerTabIcons: 'Symbole',
+  pickerRemove: 'Entfernen',
+  pickerNoEmoji: 'Keine passenden Emojis gefunden',
+  pickerNoIcons: 'Keine passenden Symbole gefunden',
+  pickerIconsHint: (shown, total) =>
+    `${shown} von ${total} Symbolen — tippen, um weitere zu suchen`,
+
+  categories: {
+    smileys_people: 'Smileys & Menschen',
+    animals_nature: 'Tiere & Natur',
+    food_drink: 'Essen & Trinken',
+    travel_places: 'Reisen & Orte',
+    activities: 'Aktivitäten',
+    objects: 'Objekte',
+    symbols: 'Symbole',
+    flags: 'Flaggen',
+  },
+
+  placeholderAddIcon: 'Symbol hinzufügen',
+
+  settingsFrontmatterKeyName: 'Frontmatter-Eigenschaft',
+  settingsFrontmatterKeyDesc:
+    'Die YAML-Frontmatter-Eigenschaft, in der das Notizsymbol gespeichert wird (z. B. icon: "🚀" oder icon: "lucide-rocket").',
+  settingsIconSizeName: 'Symbolgröße',
+  settingsIconSizeDesc:
+    'Größe des Symbols über dem Notiztitel, in Pixeln.',
+  settingsHoverName: '„Symbol hinzufügen“ nur beim Überfahren anzeigen',
+  settingsHoverDesc:
+    'Wenn aktiviert, bleibt die Schaltfläche „Symbol hinzufügen“ über dem Titel verborgen, bis der Mauszeiger über den Titelbereich fährt (nur Desktop).',
+  settingsExplorerName: 'Symbole im Datei-Explorer anzeigen',
+  settingsExplorerDesc: 'Notizsymbole in der Datei-Explorer-Seitenleiste anzeigen.',
+  settingsTabsName: 'Symbole in Tab-Titeln anzeigen',
+  settingsTabsDesc: 'Notizsymbole in den Tab-Titeln anzeigen.',
+  settingsHidePropName: 'Symboleigenschaft auf der Seite ausblenden',
+  settingsHidePropDesc:
+    'Blendet die Symboleigenschaft in der Eigenschaften-Ansicht der Notiz aus, damit die Seite übersichtlich bleibt.',
+  settingsMigrateName: 'Bestehende Notizen bei Schlüsseländerung migrieren',
+  settingsMigrateDesc:
+    'Wenn EIN, benennt das Umbenennen des Schlüssels oben die Eigenschaft in jeder Notiz um, die den alten Schlüssel verwendet (Symbolwerte bleiben erhalten). Wenn AUS, gilt der neue Schlüssel nur für künftige Änderungen und bestehende Eigenschaften bleiben unangetastet.',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ ${count} ${plural(L, count, {
+      one: 'Notiz verwendet',
+      other: 'Notizen verwenden',
+    })} derzeit „${key}“ und ${plural(L, count, {
+      one: 'würde',
+      other: 'würden',
+    })} beim Umbenennen des Schlüssels geändert.`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: „${oldKey}“ → „${newKey}“ in ${count} ${plural(L, count, {
+      one: 'Datei',
+      other: 'Dateien',
+    })} umbenannt.`,
+};

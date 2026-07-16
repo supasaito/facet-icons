@@ -1,0 +1,62 @@
+import { LocaleStrings, plural } from './types';
+
+const L = 'tr';
+
+export const tr: LocaleStrings = {
+  commandOpenPicker: 'Geçerli not için simge seçiciyi aç',
+
+  menuAddIcon: 'Simge ekle',
+  menuChangeIcon: 'Simgeyi değiştir',
+
+  pickerSearchPlaceholder: 'Emoji ve simge ara…',
+  pickerTabEmoji: 'Emoji',
+  pickerTabIcons: 'Simgeler',
+  pickerRemove: 'Kaldır',
+  pickerNoEmoji: 'Eşleşen emoji bulunamadı',
+  pickerNoIcons: 'Eşleşen simge bulunamadı',
+  pickerIconsHint: (shown, total) =>
+    `${total} simgeden ${shown} tanesi gösteriliyor — daha fazlası için yazın`,
+
+  categories: {
+    smileys_people: 'İfadeler ve insanlar',
+    animals_nature: 'Hayvanlar ve doğa',
+    food_drink: 'Yiyecek ve içecek',
+    travel_places: 'Seyahat ve yerler',
+    activities: 'Etkinlikler',
+    objects: 'Nesneler',
+    symbols: 'Semboller',
+    flags: 'Bayraklar',
+  },
+
+  placeholderAddIcon: 'Simge ekle',
+
+  settingsFrontmatterKeyName: 'Frontmatter özellik anahtarı',
+  settingsFrontmatterKeyDesc:
+    'Not simgesinin saklandığı YAML frontmatter özelliği (örn. icon: "🚀" veya icon: "lucide-rocket").',
+  settingsIconSizeName: 'Simge boyutu',
+  settingsIconSizeDesc: 'Not başlığının üstünde gösterilen simgenin piksel cinsinden boyutu.',
+  settingsHoverName: '"Simge ekle" düğmesini yalnızca üzerine gelince göster',
+  settingsHoverDesc:
+    'Etkinleştirildiğinde, başlığın üstündeki "Simge ekle" düğmesi, imleci başlık alanının üzerine getirene kadar gizli kalır (yalnızca masaüstü).',
+  settingsExplorerName: 'Simgeleri dosya gezgininde göster',
+  settingsExplorerDesc: 'Not simgelerini dosya gezgini kenar çubuğunda göster.',
+  settingsTabsName: 'Simgeleri sekme başlıklarında göster',
+  settingsTabsDesc: 'Not simgelerini sekme başlıklarında göster.',
+  settingsHidePropName: 'Simge özelliğini sayfada gizle',
+  settingsHidePropDesc:
+    'Sayfayı dağıtmaması için simge özelliğini notun Özellikler görünümünden gizler.',
+  settingsMigrateName: 'Anahtar değiştiğinde mevcut notları taşı',
+  settingsMigrateDesc:
+    'AÇIK olduğunda, yukarıdaki anahtarı yeniden adlandırmak, eski anahtarı kullanan her nottaki özelliği yeniden adlandırır (simge değerleri korunur). KAPALI olduğunda, yeni anahtar yalnızca gelecekteki değişiklikler için geçerlidir ve mevcut özellikler değiştirilmez.',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ Şu anda ${count} ${plural(L, count, {
+      one: 'not',
+      other: 'not',
+    })} "${key}" kullanıyor ve anahtarı yeniden adlandırırsanız değiştirilecek.`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: ${count} ${plural(L, count, {
+      one: 'dosyada',
+      other: 'dosyada',
+    })} "${oldKey}" → "${newKey}" olarak değiştirildi.`,
+};

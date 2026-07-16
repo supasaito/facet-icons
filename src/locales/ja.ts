@@ -1,0 +1,54 @@
+import { LocaleStrings } from './types';
+
+export const ja: LocaleStrings = {
+  commandOpenPicker: '現在のノートのアイコンピッカーを開く',
+
+  menuAddIcon: 'アイコンを追加',
+  menuChangeIcon: 'アイコンを変更',
+
+  pickerSearchPlaceholder: '絵文字とアイコンを検索…',
+  pickerTabEmoji: '絵文字',
+  pickerTabIcons: 'アイコン',
+  pickerRemove: '削除',
+  pickerNoEmoji: '一致する絵文字が見つかりません',
+  pickerNoIcons: '一致するアイコンが見つかりません',
+  pickerIconsHint: (shown, total) =>
+    `${total} 件中 ${shown} 件のアイコンを表示中 — 入力して検索`,
+
+  categories: {
+    smileys_people: 'スマイリーと人物',
+    animals_nature: '動物と自然',
+    food_drink: '食べ物と飲み物',
+    travel_places: '旅行と場所',
+    activities: 'アクティビティ',
+    objects: 'モノ',
+    symbols: '記号',
+    flags: '旗',
+  },
+
+  placeholderAddIcon: 'アイコンを追加',
+
+  settingsFrontmatterKeyName: 'フロントマターのプロパティキー',
+  settingsFrontmatterKeyDesc:
+    'ノートのアイコンを保存する YAML フロントマターのプロパティ（例: icon: "🚀" または icon: "lucide-rocket"）。',
+  settingsIconSizeName: 'アイコンサイズ',
+  settingsIconSizeDesc: 'ノートのタイトル上に表示されるアイコンのサイズ（ピクセル）。',
+  settingsHoverName: 'ホバー時のみ「アイコンを追加」ボタンを表示',
+  settingsHoverDesc:
+    '有効にすると、タイトル上の「アイコンを追加」ボタンは、タイトル領域にマウスを重ねるまで非表示のままになります（デスクトップのみ）。',
+  settingsExplorerName: 'ファイルエクスプローラーにアイコンを表示',
+  settingsExplorerDesc: 'ファイルエクスプローラーのサイドバーにノートのアイコンを表示します。',
+  settingsTabsName: 'タブにアイコンを表示',
+  settingsTabsDesc: 'タブのタイトルにノートのアイコンを表示します。',
+  settingsHidePropName: 'ページ上でアイコンプロパティを非表示',
+  settingsHidePropDesc:
+    'ノートのプロパティ表示からアイコンプロパティを隠し、ページが煩雑にならないようにします。',
+  settingsMigrateName: 'キー変更時に既存のノートを移行',
+  settingsMigrateDesc:
+    'オンの場合、上記のキーの名前を変更すると、古いキーを使用しているすべてのノートのプロパティ名も変更されます（アイコンの値は保持されます）。オフの場合、新しいキーは今後の変更にのみ適用され、既存のプロパティは変更されません。',
+  settingsMigrateWarning: (count, key) =>
+    `⚠ 現在 ${count} 件のノートが「${key}」を使用しており、キーの名前を変更すると変更されます。`,
+
+  noticeMigrated: (oldKey, newKey, count) =>
+    `Facet Icons: ${count} 件のファイルで「${oldKey}」→「${newKey}」に名前を変更しました。`,
+};
