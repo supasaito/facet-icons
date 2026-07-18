@@ -31,6 +31,17 @@ export class PropertyIconManager {
 
   private scheduleRender = debounce(() => this.renderOpenViews(), 50, true);
 
+  /**
+   * Watches property containers for DOM rebuilds. Obsidian recreates a
+   * property row (and its icon element) when its *type* changes — a change that
+   * touches `types.json`, not the note frontmatter, so no `metadataCache`
+   * event fires and our override would silently vanish. These observers catch
+   * the rebuild and re-apply. Keyed by container so we observe each at most
+   * once; all are disconnected before we mutate, so our own writes don't
+   * re-trigger them.
+   */
+  private observers = new Map<HTMLElement, MutationObserver>();
+
   /** Hold time (ms) that turns a mobile touch into a long-press. */
   private static readonly LONG_PRESS_MS = 400;
   /** Movement (px) past which a mobile touch is a scroll, not a press. */
@@ -121,6 +132,11 @@ export class PropertyIconManager {
   // ---- rendering ---------------------------------------------------------
 
   renderOpenViews() {
+    // Silence observers first: everything below mutates the DOM, and we don't
+    // want our own writes to schedule another render. Live containers get a
+    // fresh observer in applyToScope; dropped ones stay disconnected.
+    this.disconnectObservers();
+
     if (!this.plugin.settings.showPropertyIcons) {
       this.restoreAll();
       return;
@@ -140,20 +156,39 @@ export class PropertyIconManager {
 
   private applyToScope(scope: HTMLElement, file: TFile) {
     const map = this.resolve(file);
-    scope
-      .querySelectorAll('.metadata-property[data-property-key]')
-      .forEach((prop) => {
-        const key = prop.getAttribute('data-property-key');
-        const iconEl = prop.querySelector<HTMLElement>('.metadata-property-icon');
-        if (!iconEl) return;
+    const props = scope.querySelectorAll<HTMLElement>(
+      '.metadata-property[data-property-key]'
+    );
+    props.forEach((prop) => {
+      const key = prop.getAttribute('data-property-key');
+      const iconEl = prop.querySelector<HTMLElement>('.metadata-property-icon');
+      if (!iconEl) return;
 
-        const icon = key ? map[key] : undefined;
-        if (icon) {
-          this.overrideIcon(iconEl, icon);
-        } else {
-          this.restoreIcon(iconEl);
-        }
-      });
+      const icon = key ? map[key] : undefined;
+      if (icon) {
+        this.overrideIcon(iconEl, icon);
+      } else {
+        this.restoreIcon(iconEl);
+      }
+    });
+
+    // Re-apply whenever Obsidian rebuilds a row (e.g. a property-type change).
+    const container = props[0]?.parentElement;
+    if (container) this.observeContainer(container);
+  }
+
+  /** Observes a property container for row rebuilds (idempotent per element). */
+  private observeContainer(container: HTMLElement) {
+    if (this.observers.has(container)) return;
+    const observer = new MutationObserver(() => this.scheduleRender());
+    observer.observe(container, { childList: true, subtree: true });
+    this.observers.set(container, observer);
+  }
+
+  /** Stops watching every container (called before any of our own DOM writes). */
+  private disconnectObservers() {
+    this.observers.forEach((observer) => observer.disconnect());
+    this.observers.clear();
   }
 
   private overrideIcon(iconEl: HTMLElement, icon: string) {
@@ -186,6 +221,7 @@ export class PropertyIconManager {
 
   /** Removes every override so Obsidian's native property icons show again. */
   restoreAll() {
+    this.disconnectObservers();
     document
       .querySelectorAll<HTMLElement>('.metadata-property-icon.facet-property-overridden')
       .forEach((el) => this.restoreIcon(el));
