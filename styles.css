@@ -108,6 +108,34 @@
 }
 
 /* =========================================================================
+   Property-key icons (Properties panel)
+   ========================================================================= */
+/* Hide Obsidian's native type icon while we override it; our own child is not a
+   direct <svg>, so it stays visible. Restoring the override unhides it. */
+.metadata-property-icon.facet-property-overridden > svg {
+  display: none;
+}
+
+.facet-property-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-m, 18px);
+  height: var(--icon-m, 18px);
+  line-height: 1;
+}
+
+.facet-property-icon.facet-property-emoji {
+  /* Emoji is text, not an svg — size it to match the icon box. */
+  font-size: var(--icon-m, 18px);
+}
+
+.facet-property-icon svg {
+  width: var(--icon-m, 18px);
+  height: var(--icon-m, 18px);
+}
+
+/* =========================================================================
    Tab header icons
    ========================================================================= */
 /* The tab icon slot is hidden by default in horizontal tabs. Obsidian's hiding

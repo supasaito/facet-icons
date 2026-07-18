@@ -1,6 +1,6 @@
 {
 	"name": "facet-icons",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Custom icons and emojis for Obsidian notes, file explorer, and tabs",
 	"main": "main.js",
 	"type": "module",

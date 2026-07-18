@@ -14,6 +14,7 @@ Icons are stored in the note's frontmatter, so they travel with your notes and s
 - 😀 **Full emoji set** (~1,850 emojis) with real keyword search.
 - ✨ **All Lucide icons** that Obsidian ships with, searchable by name.
 - 💾 **Stored in frontmatter** (`icon: 🚀` or `icon: lucide-rocket`) — no hidden database.
+- 🏷️ **Custom icons for frontmatter properties**, set per folder — right-click a property's icon to choose one.
 - 🧭 **Command & context menu** entries for the file explorer and tabs.
 - 🙈 **Optionally hide the icon property** from the Properties view so it doesn't clutter the page.
 - 🌍 **Localized UI** that follows Obsidian's / your system language (23 languages included, falling back to English).
@@ -47,6 +48,26 @@ icon: lucide-rocket
 
 You can type these by hand too — both native emoji characters and Lucide icon ids (e.g. `lucide-star`) are supported.
 
+## Property icons
+
+Separately from the note icon, you can give **frontmatter properties** their own icons — the little icon shown next to a property key in the Properties panel. This is scoped **per folder**, so e.g. every note in a folder can show 👤 next to `author` and ⭐ next to `rating`.
+
+- **Right-click a property's icon** in the Properties panel → **Add / Change / Remove property icon** → pick an emoji or Lucide icon. (Left-click still opens Obsidian's native property-type menu.)
+- On **mobile**, **long-press** the property's icon to open the same menu (a short tap keeps Obsidian's native property-type menu).
+
+Mappings are stored in a hidden, hand-editable `.facet-settings.yaml` inside the folder — plain text, no database, and it travels with the folder:
+
+```yaml
+propertyIcons:
+  author: 👤
+  rating: ⭐
+  published: lucide-calendar
+```
+
+By default a folder **inherits** property icons from its parent folders (a deeper folder overrides them, and the vault root acts as a global default). Turn this off in settings to apply only the note's nearest folder. Values use the same vocabulary as the note icon: a native emoji or a `lucide-*` id.
+
+> The file is namespaced under `propertyIcons`, leaving room for other `facet-*` plugins to store their own per-folder settings in the same file without conflict.
+
 ## Settings
 
 | Setting | Description |
@@ -58,6 +79,8 @@ You can type these by hand too — both native emoji characters and Lucide icon 
 | **Show icons in file explorer** | Toggles the icons in the file explorer sidebar. |
 | **Show icons in tab headers** | Toggles the icons in tab headers. |
 | **Hide icon property on the page** | Hides the icon property from the note's Properties view (the value is kept, just not displayed). |
+| **Show custom property icons** | Toggles the per-folder icons shown next to frontmatter property keys. |
+| **Inherit property icons from parent folders** | When enabled, a folder inherits property icons from its parents (deeper folders override; vault root is the global default). When off, only the note's nearest folder applies. |
 
 ## Localization
 

@@ -10,6 +10,8 @@ export interface FacetIconsSettings {
   showInTabs: boolean;
   hideIconProperty: boolean;
   migrateOnKeyChange: boolean;
+  showPropertyIcons: boolean;
+  mergeAncestors: boolean;
 }
 
 export const DEFAULT_SETTINGS: FacetIconsSettings = {
@@ -20,6 +22,8 @@ export const DEFAULT_SETTINGS: FacetIconsSettings = {
   showInTabs: true,
   hideIconProperty: false,
   migrateOnKeyChange: false,
+  showPropertyIcons: true,
+  mergeAncestors: true,
 };
 
 export class FacetIconsSettingTab extends PluginSettingTab {
@@ -165,6 +169,34 @@ export class FacetIconsSettingTab extends PluginSettingTab {
             this.plugin.settings.hideIconProperty = value;
             await this.plugin.saveSettings();
             this.plugin.updatePropertyVisibility();
+          })
+      );
+
+    new Setting(containerEl).setName(t.settingsPropertyIconsHeading).setHeading();
+
+    new Setting(containerEl)
+      .setName(t.settingsPropertyIconsName)
+      .setDesc(t.settingsPropertyIconsDesc)
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.showPropertyIcons)
+          .onChange(async (value) => {
+            this.plugin.settings.showPropertyIcons = value;
+            await this.plugin.saveSettings();
+            this.plugin.propertyIcons.refresh();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName(t.settingsMergeAncestorsName)
+      .setDesc(t.settingsMergeAncestorsDesc)
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.mergeAncestors)
+          .onChange(async (value) => {
+            this.plugin.settings.mergeAncestors = value;
+            await this.plugin.saveSettings();
+            this.plugin.propertyIcons.refresh();
           })
       );
   }

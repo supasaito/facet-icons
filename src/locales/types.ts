@@ -5,6 +5,12 @@ export interface Translations {
   // Context menu
   menuAddIcon: string;
   menuChangeIcon: string;
+  menuRemoveIcon: string;
+
+  // Property-icon context menu
+  menuAddPropertyIcon: string;
+  menuChangePropertyIcon: string;
+  menuRemovePropertyIcon: string;
 
   // Picker modal
   pickerSearchPlaceholder: string;
@@ -34,6 +40,11 @@ export interface Translations {
   settingsTabsDesc: string;
   settingsHidePropName: string;
   settingsHidePropDesc: string;
+  settingsPropertyIconsHeading: string;
+  settingsPropertyIconsName: string;
+  settingsPropertyIconsDesc: string;
+  settingsMergeAncestorsName: string;
+  settingsMergeAncestorsDesc: string;
   settingsMigrateName: string;
   settingsMigrateDesc: string;
   settingsMigrateWarning: (count: number, key: string) => string;

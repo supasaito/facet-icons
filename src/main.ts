@@ -1,11 +1,16 @@
 import { Plugin, MarkdownView, WorkspaceLeaf, TFile, FileView, setIcon, debounce, Notice } from 'obsidian';
 import { FacetIconsSettings, DEFAULT_SETTINGS, FacetIconsSettingTab } from './settings';
 import { FacetIconPickerModal } from './picker-modal';
+import { PropertyIconManager } from './property-icons';
+import { onSettingsChanged } from './facet-settings';
 import { isEmoji } from './emojis';
 import { t } from './i18n';
 
 export default class FacetIconsPlugin extends Plugin {
   settings!: FacetIconsSettings;
+
+  /** Manages per-folder custom icons for frontmatter property keys. */
+  propertyIcons!: PropertyIconManager;
 
   /** Debounced full refresh, used for high-frequency workspace events. */
   private scheduleUpdate = debounce(() => this.updateAllViews(), 100, true);
@@ -16,6 +21,10 @@ export default class FacetIconsPlugin extends Plugin {
   async onload() {
     await this.loadSettings();
 
+    // Property-key icons (a separate layer from the document icon).
+    this.propertyIcons = new PropertyIconManager(this);
+    this.propertyIcons.register();
+
     // Register setting tab
     this.addSettingTab(new FacetIconsSettingTab(this.app, this));
 
@@ -24,10 +33,20 @@ export default class FacetIconsPlugin extends Plugin {
       this.app.workspace.on('layout-change', () => this.scheduleUpdate())
     );
     this.registerEvent(
-      this.app.workspace.on('active-leaf-change', () => this.scheduleUpdate())
+      this.app.workspace.on('active-leaf-change', () => {
+        this.scheduleUpdate();
+        this.propertyIcons.refresh();
+      })
     );
     this.registerEvent(
-      this.app.metadataCache.on('changed', (file) => this.updateIconForFile(file))
+      this.app.metadataCache.on('changed', (file) => {
+        this.updateIconForFile(file);
+        this.propertyIcons.refresh();
+      })
+    );
+    // Watch hand-edits to any .facet-settings.yaml across the vault.
+    this.registerEvent(
+      onSettingsChanged(this.app.vault, () => this.propertyIcons.handleExternalChange())
     );
     this.registerEvent(
       this.app.vault.on('rename', (file, oldPath) => {
@@ -65,6 +84,14 @@ export default class FacetIconsPlugin extends Plugin {
               ).open();
             });
         });
+        if (currentIcon) {
+          menu.addItem((item) => {
+            item
+              .setTitle(t.menuRemoveIcon)
+              .setIcon('trash')
+              .onClick(() => this.setIconForFile(file, ''));
+          });
+        }
       })
     );
 
@@ -96,6 +123,7 @@ export default class FacetIconsPlugin extends Plugin {
     // Run initial update on load
     this.app.workspace.onLayoutReady(() => {
       this.updateAllViews();
+      this.propertyIcons.refresh();
     });
   }
 
@@ -104,6 +132,7 @@ export default class FacetIconsPlugin extends Plugin {
     this.removeAllInjectedElements();
     this.restoreAllTabIcons();
     this.restoreAllExplorerIcons();
+    this.propertyIcons.restoreAll();
     this.propertyStyleEl?.remove();
     this.propertyStyleEl = null;
   }

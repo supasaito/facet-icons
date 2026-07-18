@@ -7,6 +7,11 @@ export const en: Translations = {
 
   menuAddIcon: 'Add icon',
   menuChangeIcon: 'Change icon',
+  menuRemoveIcon: 'Remove icon',
+
+  menuAddPropertyIcon: 'Add property icon',
+  menuChangePropertyIcon: 'Change property icon',
+  menuRemovePropertyIcon: 'Remove property icon',
 
   pickerSearchPlaceholder: 'Search emojis and icons…',
   pickerTabEmoji: 'Emoji',
@@ -46,6 +51,13 @@ export const en: Translations = {
   settingsHidePropName: 'Hide icon property on the page',
   settingsHidePropDesc:
     "Hide the icon frontmatter property from the note's Properties view, so it does not clutter the page.",
+  settingsPropertyIconsHeading: 'Property icons',
+  settingsPropertyIconsName: 'Show custom property icons',
+  settingsPropertyIconsDesc:
+    'Give frontmatter properties custom icons per folder. Right-click a property’s icon to set one. Mappings are stored in a hidden, hand-editable ".facet-settings.yaml" inside the folder.',
+  settingsMergeAncestorsName: 'Inherit property icons from parent folders',
+  settingsMergeAncestorsDesc:
+    'When ON, a folder inherits property icons from its parent folders (a deeper folder overrides them, and the vault root acts as a global default). When OFF, only the note’s nearest folder with settings applies.',
   settingsMigrateName: 'Migrate existing notes when the key changes',
   settingsMigrateDesc:
     'When ON, renaming the property key above renames the property in every note that uses the old key (icon values are preserved). When OFF, the new key applies only to future changes and existing properties are left untouched.',
