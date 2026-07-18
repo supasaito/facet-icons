@@ -59,4 +59,24 @@ export const tr: LocaleStrings = {
       one: 'dosyada',
       other: 'dosyada',
     })} "${oldKey}" → "${newKey}" olarak değiştirildi.`,
+
+  pickerTabImage: 'Görsel',
+  pickerUploadImage: 'Görsel yükle',
+  pickerDeleteImage: 'Görseli sil',
+  pickerImageLoadError: 'Bu görsel yüklenemedi.',
+  cropZoomIn: 'Yakınlaştır',
+  cropZoomOut: 'Uzaklaştır',
+  cropApply: 'Kırp ve uygula',
+  cropCancel: 'İptal',
+  menuPropertyIconInherited: 'Üst klasörden devralındı',
+  settingsCustomImagesHeading: 'Özel görseller',
+  settingsCleanupImagesName: 'Kullanılmayan görselleri temizle',
+  settingsCleanupImagesDesc:
+    'Artık hiçbir not veya klasör tarafından kullanılmayan yüklenmiş simge görsellerini sil. Obsidian yapılandırma dizininizdeki gizli bir klasörde saklanır.',
+  settingsCleanupImagesButton: 'Temizle',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: kullanılmayan ${count} ${plural(L, count, {
+      one: 'görsel',
+      other: 'görsel',
+    })} kaldırıldı.`,
 };

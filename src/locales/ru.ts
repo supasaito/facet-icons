@@ -12,6 +12,7 @@ export const ru: LocaleStrings = {
   menuAddPropertyIcon: 'Добавить иконку свойства',
   menuChangePropertyIcon: 'Изменить иконку свойства',
   menuRemovePropertyIcon: 'Убрать иконку свойства',
+  menuPropertyIconInherited: 'Унаследовано от родительской папки',
 
   menuAddFolderIcon: 'Добавить иконку папки',
   menuChangeFolderIcon: 'Изменить иконку папки',
@@ -20,11 +21,20 @@ export const ru: LocaleStrings = {
   pickerSearchPlaceholder: 'Поиск эмодзи и иконок…',
   pickerTabEmoji: 'Эмодзи',
   pickerTabIcons: 'Иконки',
+  pickerTabImage: 'Изображение',
   pickerRemove: 'Убрать',
   pickerNoEmoji: 'Подходящих эмодзи не найдено',
   pickerNoIcons: 'Подходящих иконок не найдено',
   pickerIconsHint: (shown, total) =>
     `Показано ${shown} из ${total} иконок — начните вводить для поиска`,
+
+  pickerUploadImage: 'Загрузить изображение',
+  pickerDeleteImage: 'Удалить изображение',
+  pickerImageLoadError: 'Не удалось загрузить изображение.',
+  cropZoomIn: 'Приблизить',
+  cropZoomOut: 'Отдалить',
+  cropApply: 'Обрезать и применить',
+  cropCancel: 'Отмена',
 
   categories: {
     smileys_people: 'Смайлы и люди',
@@ -77,6 +87,11 @@ export const ru: LocaleStrings = {
       many: 'будут изменены',
       other: 'будут изменены',
     })} при переименовании ключа.`,
+  settingsCustomImagesHeading: 'Свои изображения',
+  settingsCleanupImagesName: 'Очистить неиспользуемые изображения',
+  settingsCleanupImagesDesc:
+    'Удалить загруженные изображения-иконки, на которые больше не ссылается ни одна заметка или папка. Хранятся в скрытой папке внутри каталога настроек Obsidian.',
+  settingsCleanupImagesButton: 'Очистить',
 
   noticeMigrated: (oldKey, newKey, count) =>
     `Facet Icons: переименовано «${oldKey}» → «${newKey}» в ${count} ${plural(L, count, {
@@ -84,5 +99,12 @@ export const ru: LocaleStrings = {
       few: 'файлах',
       many: 'файлах',
       other: 'файлах',
+    })}.`,
+  noticeCleanedImages: (count) =>
+    `Facet Icons: удалено ${count} неиспользуемых ${plural(L, count, {
+      one: 'изображение',
+      few: 'изображения',
+      many: 'изображений',
+      other: 'изображений',
     })}.`,
 };

@@ -51,4 +51,20 @@ export const ko: LocaleStrings = {
 
   noticeMigrated: (oldKey, newKey, count) =>
     `Facet Icons: ${count}개 파일에서 "${oldKey}" → "${newKey}"(으)로 이름을 변경했습니다.`,
+
+  pickerTabImage: '이미지',
+  pickerUploadImage: '이미지 업로드',
+  pickerDeleteImage: '이미지 삭제',
+  pickerImageLoadError: '해당 이미지를 불러올 수 없습니다.',
+  cropZoomIn: '확대',
+  cropZoomOut: '축소',
+  cropApply: '자르고 적용',
+  cropCancel: '취소',
+  menuPropertyIconInherited: '상위 폴더에서 상속됨',
+  settingsCustomImagesHeading: '사용자 지정 이미지',
+  settingsCleanupImagesName: '사용하지 않는 이미지 정리',
+  settingsCleanupImagesDesc:
+    '어떤 노트나 폴더에서도 더 이상 참조되지 않는 업로드된 아이콘 이미지를 삭제합니다. Obsidian 설정 디렉터리 내의 숨김 폴더에 저장됩니다.',
+  settingsCleanupImagesButton: '정리',
+  noticeCleanedImages: (count) => `Facet Icons: 사용하지 않는 이미지 ${count}개를 삭제했습니다.`,
 };

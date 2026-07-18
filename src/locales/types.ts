@@ -12,6 +12,8 @@ export interface Translations {
   menuChangePropertyIcon: string;
   menuRemovePropertyIcon: string;
 
+  menuPropertyIconInherited: string;
+
   // Folder-icon context menu
   menuAddFolderIcon: string;
   menuChangeFolderIcon: string;
@@ -21,10 +23,20 @@ export interface Translations {
   pickerSearchPlaceholder: string;
   pickerTabEmoji: string;
   pickerTabIcons: string;
+  pickerTabImage: string;
   pickerRemove: string;
   pickerNoEmoji: string;
   pickerNoIcons: string;
   pickerIconsHint: (shown: number, total: number) => string;
+
+  // Custom-image tab & cropper
+  pickerUploadImage: string;
+  pickerDeleteImage: string;
+  pickerImageLoadError: string;
+  cropZoomIn: string;
+  cropZoomOut: string;
+  cropApply: string;
+  cropCancel: string;
 
   // Emoji category display names (keyed by dataset category id)
   categories: Record<string, string>;
@@ -53,9 +65,14 @@ export interface Translations {
   settingsMigrateName: string;
   settingsMigrateDesc: string;
   settingsMigrateWarning: (count: number, key: string) => string;
+  settingsCustomImagesHeading: string;
+  settingsCleanupImagesName: string;
+  settingsCleanupImagesDesc: string;
+  settingsCleanupImagesButton: string;
 
   // Notice
   noticeMigrated: (oldKey: string, newKey: string, count: number) => string;
+  noticeCleanedImages: (count: number) => string;
 }
 
 /** A locale file provides any subset of the strings; the rest fall back to English. */

@@ -62,4 +62,24 @@ export const nl: LocaleStrings = {
       one: 'bestand',
       other: 'bestanden',
     })}.`,
+
+  pickerTabImage: 'Afbeelding',
+  pickerUploadImage: 'Afbeelding uploaden',
+  pickerDeleteImage: 'Afbeelding verwijderen',
+  pickerImageLoadError: 'Kan die afbeelding niet laden.',
+  cropZoomIn: 'Inzoomen',
+  cropZoomOut: 'Uitzoomen',
+  cropApply: 'Bijsnijden en toepassen',
+  cropCancel: 'Annuleren',
+  menuPropertyIconInherited: 'Overgenomen van een bovenliggende map',
+  settingsCustomImagesHeading: 'Aangepaste afbeeldingen',
+  settingsCleanupImagesName: 'Ongebruikte afbeeldingen opschonen',
+  settingsCleanupImagesDesc:
+    'Geüploade pictogramafbeeldingen verwijderen die niet meer worden gebruikt door een notitie of map. Ze worden opgeslagen in een verborgen map in je Obsidian-configuratiemap.',
+  settingsCleanupImagesButton: 'Opschonen',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: ${count} ongebruikte ${plural(L, count, {
+      one: 'afbeelding',
+      other: 'afbeeldingen',
+    })} verwijderd.`,
 };

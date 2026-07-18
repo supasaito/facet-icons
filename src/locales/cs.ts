@@ -73,4 +73,26 @@ export const cs: LocaleStrings = {
       many: 'souboru',
       other: 'souborech',
     })}.`,
+
+  pickerTabImage: 'Obrázek',
+  pickerUploadImage: 'Nahrát obrázek',
+  pickerDeleteImage: 'Odstranit obrázek',
+  pickerImageLoadError: 'Tento obrázek se nepodařilo načíst.',
+  cropZoomIn: 'Přiblížit',
+  cropZoomOut: 'Oddálit',
+  cropApply: 'Oříznout a použít',
+  cropCancel: 'Zrušit',
+  menuPropertyIconInherited: 'Zděděno z nadřazené složky',
+  settingsCustomImagesHeading: 'Vlastní obrázky',
+  settingsCleanupImagesName: 'Vyčistit nepoužívané obrázky',
+  settingsCleanupImagesDesc:
+    'Odstraní nahrané obrázky ikon, na které se již neodkazuje žádná poznámka ani složka. Uloženo ve skryté složce v konfiguračním adresáři Obsidianu.',
+  settingsCleanupImagesButton: 'Vyčistit',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: odstraněno ${count} ${plural(L, count, {
+      one: 'nepoužívaný obrázek',
+      few: 'nepoužívané obrázky',
+      many: 'nepoužívaných obrázků',
+      other: 'nepoužívaných obrázků',
+    })}.`,
 };

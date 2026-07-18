@@ -3,13 +3,23 @@ import {
   Modal,
   SearchComponent,
   ButtonComponent,
+  Notice,
   setIcon,
   getIconIds,
 } from 'obsidian';
 import { EMOJI_GROUPS, Emoji } from './emojis';
+import { CropView } from './crop-view';
+import {
+  isImageIcon,
+  imageFileName,
+  listImages,
+  saveImage,
+  deleteImage,
+  resolveImageSrc,
+} from './custom-icon';
 import { t } from './i18n';
 
-type PickerTab = 'emoji' | 'lucide';
+type PickerTab = 'emoji' | 'lucide' | 'image';
 
 const LUCIDE_PREVIEW_LIMIT = 120;
 
@@ -22,9 +32,16 @@ export class FacetIconPickerModal extends Modal {
   private query = '';
 
   private search!: SearchComponent;
+  private toolbarEl!: HTMLElement;
   private tabEmojiBtn!: ButtonComponent;
   private tabLucideBtn!: ButtonComponent;
+  private tabImageBtn!: ButtonComponent;
   private gridEl!: HTMLElement;
+
+  /** Active inline cropper on the image tab, if any. */
+  private cropView: CropView | null = null;
+  /** Object URL backing the image currently being cropped (revoked on teardown). */
+  private cropObjectUrl: string | null = null;
 
   constructor(
     app: App,
@@ -54,6 +71,7 @@ export class FacetIconPickerModal extends Modal {
 
     // Toolbar: tab switcher on the left, remove action on the right.
     const toolbar = contentEl.createDiv('facet-picker-toolbar');
+    this.toolbarEl = toolbar;
     const tabs = toolbar.createDiv('facet-picker-tabs');
 
     this.tabEmojiBtn = new ButtonComponent(tabs)
@@ -62,6 +80,9 @@ export class FacetIconPickerModal extends Modal {
     this.tabLucideBtn = new ButtonComponent(tabs)
       .setButtonText(t.pickerTabIcons)
       .onClick(() => this.switchTab('lucide'));
+    this.tabImageBtn = new ButtonComponent(tabs)
+      .setButtonText(t.pickerTabImage)
+      .onClick(() => this.switchTab('image'));
 
     if (this.currentIcon) {
       new ButtonComponent(toolbar)
@@ -83,30 +104,51 @@ export class FacetIconPickerModal extends Modal {
   }
 
   onClose() {
+    this.teardownCrop();
     this.contentEl.empty();
   }
 
   private switchTab(tab: PickerTab) {
     if (this.activeTab === tab) return;
+    this.teardownCrop();
     this.activeTab = tab;
     this.query = '';
     this.search.setValue('');
     this.updateTabState();
+    this.updateChromeVisibility();
     this.renderGrid();
-    this.search.inputEl.focus();
+    if (tab !== 'image') this.search.inputEl.focus();
   }
 
   private updateTabState() {
     this.tabEmojiBtn[this.activeTab === 'emoji' ? 'setCta' : 'removeCta']();
     this.tabLucideBtn[this.activeTab === 'lucide' ? 'setCta' : 'removeCta']();
+    this.tabImageBtn[this.activeTab === 'image' ? 'setCta' : 'removeCta']();
+  }
+
+  /**
+   * The search field only applies to emoji/Lucide, so it is hidden on the image
+   * tab. While cropping, the toolbar is hidden too so the cropper owns the modal.
+   */
+  private updateChromeVisibility() {
+    const searchContainer = this.search.inputEl.closest<HTMLElement>(
+      '.search-input-container'
+    );
+    const cropping = this.cropView !== null;
+    if (searchContainer) {
+      searchContainer.toggle(this.activeTab !== 'image');
+    }
+    this.toolbarEl.toggle(!cropping);
   }
 
   private renderGrid() {
     this.gridEl.empty();
     if (this.activeTab === 'emoji') {
       this.renderEmojiGrid();
-    } else {
+    } else if (this.activeTab === 'lucide') {
       this.renderLucideGrid();
+    } else {
+      this.renderImageTab();
     }
   }
 
@@ -206,5 +248,133 @@ export class FacetIconPickerModal extends Modal {
       this.onSelect(id);
       this.close();
     });
+  }
+
+  // ---- custom image tab --------------------------------------------------
+
+  private renderImageTab() {
+    // Upload entry point (also the drop target).
+    const upload = this.gridEl.createDiv('facet-image-upload');
+    const uploadIcon = upload.createDiv('facet-image-upload-icon');
+    setIcon(uploadIcon, 'image-plus');
+    upload.createDiv({ text: t.pickerUploadImage });
+
+    const input = upload.createEl('input', { cls: 'facet-image-input' });
+    input.type = 'file';
+    input.accept = 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml';
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (file) this.startCrop(file);
+    });
+    upload.addEventListener('click', () => input.click());
+
+    upload.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      upload.addClass('is-dragover');
+    });
+    upload.addEventListener('dragleave', () => upload.removeClass('is-dragover'));
+    upload.addEventListener('drop', (e) => {
+      e.preventDefault();
+      upload.removeClass('is-dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith('image/')) this.startCrop(file);
+    });
+
+    this.renderImageGallery();
+  }
+
+  private async renderImageGallery() {
+    const values = await listImages(this.app);
+    // The tab may have changed (or the modal closed) while listing; bail if so.
+    if (this.activeTab !== 'image' || this.cropView) return;
+
+    const existing = this.gridEl.querySelector('.facet-image-gallery');
+    existing?.remove();
+
+    if (values.length === 0) return;
+
+    const gallery = this.gridEl.createDiv('facet-image-gallery');
+    values.forEach((value) => this.createImageButton(gallery, value));
+  }
+
+  private createImageButton(gallery: HTMLElement, value: string) {
+    const src = resolveImageSrc(this.app, value);
+    if (!src) return;
+
+    const cell = gallery.createDiv('facet-image-cell');
+    if (this.currentIcon === value) cell.addClass('is-selected');
+
+    const btn = cell.createEl('button', { cls: 'facet-image-btn' });
+    const img = btn.createEl('img', { cls: 'facet-icon-img' });
+    img.src = src;
+    btn.setAttribute('aria-label', imageFileName(value));
+    btn.addEventListener('click', () => {
+      this.onSelect(value);
+      this.close();
+    });
+
+    const del = cell.createEl('button', { cls: 'facet-image-delete' });
+    setIcon(del, 'x');
+    del.setAttribute('aria-label', t.pickerDeleteImage);
+    del.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      await deleteImage(this.app, value);
+      cell.remove();
+      // Drop the whole gallery block if it just became empty.
+      const galleryEl = this.gridEl.querySelector('.facet-image-gallery');
+      if (galleryEl && galleryEl.childElementCount === 0) galleryEl.remove();
+    });
+  }
+
+  private startCrop(file: File) {
+    this.teardownCrop();
+    const url = URL.createObjectURL(file);
+    this.cropObjectUrl = url;
+
+    const image = new Image();
+    image.onload = () => {
+      // The user may have switched tabs before the image decoded.
+      if (this.activeTab !== 'image') {
+        this.teardownCrop();
+        return;
+      }
+      this.gridEl.empty();
+      // Let the cropper lay out at full height instead of scrolling inside the
+      // fixed-height grid.
+      this.gridEl.addClass('facet-crop-active');
+      this.cropView = new CropView(this.gridEl, image, {
+        onApply: (blob) => this.commitCrop(blob),
+        onCancel: () => this.cancelCrop(),
+      });
+      this.updateChromeVisibility();
+    };
+    image.onerror = () => {
+      new Notice(t.pickerImageLoadError);
+      this.cancelCrop();
+    };
+    image.src = url;
+  }
+
+  private async commitCrop(blob: Blob) {
+    const value = await saveImage(this.app, blob);
+    this.teardownCrop();
+    this.onSelect(value);
+    this.close();
+  }
+
+  private cancelCrop() {
+    this.teardownCrop();
+    this.updateChromeVisibility();
+    this.renderGrid();
+  }
+
+  /** Tears down any active cropper and revokes its object URL. */
+  private teardownCrop() {
+    this.cropView = null;
+    this.gridEl?.removeClass('facet-crop-active');
+    if (this.cropObjectUrl) {
+      URL.revokeObjectURL(this.cropObjectUrl);
+      this.cropObjectUrl = null;
+    }
   }
 }

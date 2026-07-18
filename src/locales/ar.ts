@@ -67,4 +67,28 @@ export const ar: LocaleStrings = {
       many: 'ملفًا',
       other: 'ملف',
     })}.`,
+
+  pickerTabImage: 'صورة',
+  pickerUploadImage: 'رفع صورة',
+  pickerDeleteImage: 'حذف الصورة',
+  pickerImageLoadError: 'تعذّر تحميل تلك الصورة.',
+  cropZoomIn: 'تكبير',
+  cropZoomOut: 'تصغير',
+  cropApply: 'اقتصاص وتطبيق',
+  cropCancel: 'إلغاء',
+  menuPropertyIconInherited: 'موروثة من مجلد أصلي',
+  settingsCustomImagesHeading: 'صور مخصّصة',
+  settingsCleanupImagesName: 'تنظيف الصور غير المستخدمة',
+  settingsCleanupImagesDesc:
+    'حذف صور الأيقونات المرفوعة التي لم تعد مُشار إليها من أي ملاحظة أو مجلد. تُخزَّن في مجلد مخفي داخل مجلد إعدادات Obsidian لديك.',
+  settingsCleanupImagesButton: 'تنظيف',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: أُزيلت ${count} ${plural(L, count, {
+      zero: 'صورة غير مستخدمة',
+      one: 'صورة غير مستخدمة',
+      two: 'صورتين غير مستخدمتين',
+      few: 'صور غير مستخدمة',
+      many: 'صورةً غير مستخدمة',
+      other: 'صورة غير مستخدمة',
+    })}.`,
 };

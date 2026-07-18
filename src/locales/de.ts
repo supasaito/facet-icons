@@ -63,4 +63,24 @@ export const de: LocaleStrings = {
       one: 'Datei',
       other: 'Dateien',
     })} umbenannt.`,
+
+  pickerTabImage: 'Bild',
+  pickerUploadImage: 'Bild hochladen',
+  pickerDeleteImage: 'Bild löschen',
+  pickerImageLoadError: 'Dieses Bild konnte nicht geladen werden.',
+  cropZoomIn: 'Vergrößern',
+  cropZoomOut: 'Verkleinern',
+  cropApply: 'Zuschneiden & anwenden',
+  cropCancel: 'Abbrechen',
+  menuPropertyIconInherited: 'Von einem übergeordneten Ordner geerbt',
+  settingsCustomImagesHeading: 'Eigene Bilder',
+  settingsCleanupImagesName: 'Ungenutzte Bilder bereinigen',
+  settingsCleanupImagesDesc:
+    'Hochgeladene Symbolbilder löschen, die von keiner Notiz oder keinem Ordner mehr referenziert werden. Sie werden in einem versteckten Ordner in deinem Obsidian-Konfigurationsverzeichnis gespeichert.',
+  settingsCleanupImagesButton: 'Bereinigen',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: ${count} ungenutzte ${plural(L, count, {
+      one: 'Bild',
+      other: 'Bilder',
+    })} entfernt.`,
 };

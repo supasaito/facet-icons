@@ -64,4 +64,24 @@ export const fr: LocaleStrings = {
       one: 'fichier',
       other: 'fichiers',
     })}.`,
+
+  pickerTabImage: 'Image',
+  pickerUploadImage: 'Téléverser une image',
+  pickerDeleteImage: "Supprimer l'image",
+  pickerImageLoadError: "Impossible de charger cette image.",
+  cropZoomIn: 'Zoom avant',
+  cropZoomOut: 'Zoom arrière',
+  cropApply: 'Recadrer et appliquer',
+  cropCancel: 'Annuler',
+  menuPropertyIconInherited: "Hérité d'un dossier parent",
+  settingsCustomImagesHeading: 'Images personnalisées',
+  settingsCleanupImagesName: 'Nettoyer les images inutilisées',
+  settingsCleanupImagesDesc:
+    "Supprimer les images d'icônes téléversées qui ne sont plus référencées par aucune note ni aucun dossier. Elles sont stockées dans un dossier caché de votre répertoire de configuration Obsidian.",
+  settingsCleanupImagesButton: 'Nettoyer',
+  noticeCleanedImages: (count) =>
+    `Facet Icons : ${count} ${plural(L, count, {
+      one: 'image inutilisée supprimée',
+      other: 'images inutilisées supprimées',
+    })}.`,
 };

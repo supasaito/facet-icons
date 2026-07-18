@@ -50,4 +50,20 @@ export const zhTW: LocaleStrings = {
 
   noticeMigrated: (oldKey, newKey, count) =>
     `Facet Icons：已在 ${count} 個檔案中將「${oldKey}」重新命名為「${newKey}」。`,
+
+  pickerTabImage: '圖片',
+  pickerUploadImage: '上傳圖片',
+  pickerDeleteImage: '刪除圖片',
+  pickerImageLoadError: '無法載入該圖片。',
+  cropZoomIn: '放大',
+  cropZoomOut: '縮小',
+  cropApply: '裁剪並套用',
+  cropCancel: '取消',
+  menuPropertyIconInherited: '繼承自上層資料夾',
+  settingsCustomImagesHeading: '自訂圖片',
+  settingsCleanupImagesName: '清理未使用的圖片',
+  settingsCleanupImagesDesc:
+    '刪除不再被任何筆記或資料夾引用的已上傳圖示圖片。儲存在 Obsidian 設定目錄內的隱藏資料夾中。',
+  settingsCleanupImagesButton: '清理',
+  noticeCleanedImages: (count) => `Facet Icons：已刪除 ${count} 張未使用的圖片。`,
 };

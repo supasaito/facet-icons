@@ -5,6 +5,7 @@ import { PropertyIconManager } from './property-icons';
 import { FolderIconManager } from './folder-icons';
 import { onSettingsChanged } from './facet-settings';
 import { isEmoji } from './emojis';
+import { isImageIcon, resolveImageSrc } from './custom-icon';
 import { t } from './i18n';
 
 export default class FacetIconsPlugin extends Plugin {
@@ -327,6 +328,25 @@ export default class FacetIconsPlugin extends Plugin {
     this.populateIconContainer(container as HTMLElement, file, icon);
   }
 
+  /**
+   * Renders an icon value (custom image, emoji, or Lucide id) into a plain
+   * element. Callers that need extra state classes (tab/folder emoji sizing)
+   * handle those separately; this covers the common image/emoji/icon split.
+   */
+  private renderIconValue(el: HTMLElement, icon: string) {
+    if (isImageIcon(icon)) {
+      const src = resolveImageSrc(this.app, icon);
+      if (src) {
+        const img = el.createEl('img', { cls: 'facet-icon-img' });
+        img.src = src;
+      }
+    } else if (isEmoji(icon)) {
+      el.setText(icon);
+    } else {
+      setIcon(el, icon);
+    }
+  }
+
   private populateIconContainer(container: HTMLElement, file: TFile, icon: string) {
     container.empty();
     container.style.setProperty('--facet-icon-size', `${this.settings.iconSize}px`);
@@ -334,12 +354,8 @@ export default class FacetIconsPlugin extends Plugin {
 
     if (icon) {
       const iconEl = container.createDiv('facet-icon-view');
-      if (isEmoji(icon)) {
-        iconEl.setText(icon);
-      } else {
-        setIcon(iconEl, icon);
-      }
-      
+      this.renderIconValue(iconEl, icon);
+
       iconEl.addEventListener('click', () => {
         new FacetIconPickerModal(
           this.app,
@@ -392,13 +408,8 @@ export default class FacetIconsPlugin extends Plugin {
     if (icon) {
       tabIconEl.empty();
       tabIconEl.addClass('facet-tab-overridden');
-      if (isEmoji(icon)) {
-        tabIconEl.addClass('facet-tab-emoji');
-        tabIconEl.setText(icon);
-      } else {
-        tabIconEl.removeClass('facet-tab-emoji');
-        setIcon(tabIconEl, icon);
-      }
+      tabIconEl.toggleClass('facet-tab-emoji', isEmoji(icon));
+      this.renderIconValue(tabIconEl, icon);
     } else {
       this.restoreTabIcon(leaf);
     }
@@ -453,11 +464,7 @@ export default class FacetIconsPlugin extends Plugin {
       }
       
       iconEl.empty();
-      if (isEmoji(icon)) {
-        iconEl.setText(icon);
-      } else {
-        setIcon(iconEl as HTMLElement, icon);
-      }
+      this.renderIconValue(iconEl as HTMLElement, icon);
     } else {
       this.removeExplorerIconForPath(file.path);
     }

@@ -51,4 +51,20 @@ export const ja: LocaleStrings = {
 
   noticeMigrated: (oldKey, newKey, count) =>
     `Facet Icons: ${count} 件のファイルで「${oldKey}」→「${newKey}」に名前を変更しました。`,
+
+  pickerTabImage: '画像',
+  pickerUploadImage: '画像をアップロード',
+  pickerDeleteImage: '画像を削除',
+  pickerImageLoadError: 'その画像を読み込めませんでした。',
+  cropZoomIn: 'ズームイン',
+  cropZoomOut: 'ズームアウト',
+  cropApply: 'トリミングして適用',
+  cropCancel: 'キャンセル',
+  menuPropertyIconInherited: '親フォルダーから継承',
+  settingsCustomImagesHeading: 'カスタム画像',
+  settingsCleanupImagesName: '未使用の画像をクリーンアップ',
+  settingsCleanupImagesDesc:
+    'どのノートやフォルダーからも参照されなくなった、アップロード済みのアイコン画像を削除します。Obsidian の設定ディレクトリ内の隠しフォルダーに保存されています。',
+  settingsCleanupImagesButton: 'クリーンアップ',
+  noticeCleanedImages: (count) => `Facet Icons: 未使用の画像を ${count} 件削除しました。`,
 };

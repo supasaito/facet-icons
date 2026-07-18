@@ -13,6 +13,8 @@ export const en: Translations = {
   menuChangePropertyIcon: 'Change property icon',
   menuRemovePropertyIcon: 'Remove property icon',
 
+  menuPropertyIconInherited: 'Inherited from a parent folder',
+
   menuAddFolderIcon: 'Add folder icon',
   menuChangeFolderIcon: 'Change folder icon',
   menuRemoveFolderIcon: 'Remove folder icon',
@@ -20,11 +22,20 @@ export const en: Translations = {
   pickerSearchPlaceholder: 'Search emojis and icons…',
   pickerTabEmoji: 'Emoji',
   pickerTabIcons: 'Icons',
+  pickerTabImage: 'Image',
   pickerRemove: 'Remove',
   pickerNoEmoji: 'No matching emoji found',
   pickerNoIcons: 'No matching icons found',
   pickerIconsHint: (shown, total) =>
     `Showing ${shown} of ${total} icons — type to search for more`,
+
+  pickerUploadImage: 'Upload image',
+  pickerDeleteImage: 'Delete image',
+  pickerImageLoadError: 'Could not load that image.',
+  cropZoomIn: 'Zoom in',
+  cropZoomOut: 'Zoom out',
+  cropApply: 'Crop & apply',
+  cropCancel: 'Cancel',
 
   categories: {
     smileys_people: 'Smileys & People',
@@ -71,10 +82,20 @@ export const en: Translations = {
       one: 'note currently uses',
       other: 'notes currently use',
     })} “${key}” and would be modified if you rename the key.`,
+  settingsCustomImagesHeading: 'Custom images',
+  settingsCleanupImagesName: 'Clean up unused images',
+  settingsCleanupImagesDesc:
+    'Delete uploaded icon images that are no longer referenced by any note or folder. Stored in a hidden folder inside your Obsidian config directory.',
+  settingsCleanupImagesButton: 'Clean up',
 
   noticeMigrated: (oldKey, newKey, count) =>
     `Facet Icons: renamed "${oldKey}" → "${newKey}" in ${count} ${plural(L, count, {
       one: 'file',
       other: 'files',
+    })}.`,
+  noticeCleanedImages: (count) =>
+    `Facet Icons: removed ${count} unused ${plural(L, count, {
+      one: 'image',
+      other: 'images',
     })}.`,
 };

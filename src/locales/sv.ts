@@ -62,4 +62,24 @@ export const sv: LocaleStrings = {
       one: 'fil',
       other: 'filer',
     })}.`,
+
+  pickerTabImage: 'Bild',
+  pickerUploadImage: 'Ladda upp bild',
+  pickerDeleteImage: 'Ta bort bild',
+  pickerImageLoadError: 'Det gick inte att läsa in den bilden.',
+  cropZoomIn: 'Zooma in',
+  cropZoomOut: 'Zooma ut',
+  cropApply: 'Beskär och använd',
+  cropCancel: 'Avbryt',
+  menuPropertyIconInherited: 'Ärvd från en överordnad mapp',
+  settingsCustomImagesHeading: 'Anpassade bilder',
+  settingsCleanupImagesName: 'Rensa oanvända bilder',
+  settingsCleanupImagesDesc:
+    'Ta bort uppladdade ikonbilder som inte längre refereras av någon anteckning eller mapp. Lagras i en dold mapp i din Obsidian-konfigurationskatalog.',
+  settingsCleanupImagesButton: 'Rensa',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: tog bort ${count} ${plural(L, count, {
+      one: 'oanvänd bild',
+      other: 'oanvända bilder',
+    })}.`,
 };

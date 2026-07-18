@@ -337,6 +337,224 @@
 }
 
 /* =========================================================================
+   Custom-image icons
+   ========================================================================= */
+/* One <img> class shared across every surface; each context sets its own box. */
+.facet-icon-img {
+  display: block;
+  object-fit: contain;
+}
+
+/* Note title */
+.facet-icon-view img.facet-icon-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* File explorer + folders — match the emoji/svg 1em box (nudged like the svg). */
+.facet-explorer-icon img.facet-icon-img,
+.facet-folder-icon img.facet-icon-img {
+  width: 1em;
+  height: 1em;
+  transform: translateY(2px);
+}
+
+/* Tab header */
+.workspace-tab-header-inner-icon.facet-tab-overridden img.facet-icon-img {
+  width: var(--icon-s, 16px);
+  height: var(--icon-s, 16px);
+}
+
+/* Properties panel */
+.facet-property-icon img.facet-icon-img {
+  width: var(--icon-m, 18px);
+  height: var(--icon-m, 18px);
+}
+
+/* Checkerboard used behind previews so transparency is visible. */
+.facet-crop-stage,
+.facet-image-btn {
+  --facet-checker: var(--background-modifier-border);
+  background-color: var(--background-primary);
+  background-image:
+    linear-gradient(45deg, var(--facet-checker) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--facet-checker) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--facet-checker) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--facet-checker) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Inline cropper */
+/* While cropping, drop the grid's fixed height so the cropper isn't scrolled. */
+.facet-picker-grid.facet-crop-active {
+  max-height: none;
+  overflow: visible;
+}
+
+.facet-crop-stage {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  cursor: grab;
+  touch-action: none;
+}
+
+.facet-crop-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.facet-crop-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.facet-crop-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-3);
+}
+
+.facet-crop-slider {
+  flex: 1;
+}
+
+.facet-crop-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--input-height, 32px);
+  height: var(--input-height, 32px);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.facet-crop-zoom-btn:hover {
+  color: var(--text-normal);
+}
+
+.facet-crop-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-4);
+}
+
+/* Image tab: upload zone + gallery */
+.facet-image-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4-1);
+  padding: var(--size-4-6) var(--size-4-4);
+  color: var(--text-muted);
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.facet-image-upload:hover,
+.facet-image-upload.is-dragover {
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+.facet-image-upload-icon {
+  display: flex;
+}
+
+.facet-image-upload-icon svg {
+  width: var(--icon-l, 20px);
+  height: var(--icon-l, 20px);
+}
+
+.facet-image-input {
+  display: none;
+}
+
+.facet-image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-4);
+}
+
+.facet-image-cell {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.facet-image-cell.is-selected .facet-image-btn {
+  border-color: var(--interactive-accent);
+}
+
+.facet-icon-picker-modal .facet-image-btn {
+  width: 100%;
+  height: 100%;
+  padding: var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.facet-icon-picker-modal .facet-image-btn:hover {
+  border-color: var(--interactive-accent);
+}
+
+.facet-image-btn img.facet-icon-img {
+  width: 100%;
+  height: 100%;
+}
+
+.facet-image-delete {
+  position: absolute;
+  top: calc(-1 * var(--size-2-2));
+  right: calc(-1 * var(--size-2-2));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  box-shadow: var(--shadow-s);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.facet-image-cell:hover .facet-image-delete {
+  opacity: 1;
+}
+
+.facet-image-delete svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* =========================================================================
    Settings
    ========================================================================= */
 .facet-settings-warning {

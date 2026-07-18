@@ -15,6 +15,7 @@
 import { App, TFile, Menu, MarkdownView, Platform, setIcon, debounce } from 'obsidian';
 import { FacetIconPickerModal } from './picker-modal';
 import { isEmoji } from './emojis';
+import { isImageIcon, resolveImageSrc } from './custom-icon';
 import { readSection, writeSection, folderChainForFile } from './facet-settings';
 import { t } from './i18n';
 import type FacetIconsPlugin from './main';
@@ -161,7 +162,14 @@ export class PropertyIconManager {
     if (!custom) custom = iconEl.createSpan('facet-property-icon');
 
     custom.empty();
-    if (isEmoji(icon)) {
+    if (isImageIcon(icon)) {
+      custom.removeClass('facet-property-emoji');
+      const src = resolveImageSrc(this.app, icon);
+      if (src) {
+        const img = custom.createEl('img', { cls: 'facet-icon-img' });
+        img.src = src;
+      }
+    } else if (isEmoji(icon)) {
       custom.addClass('facet-property-emoji');
       custom.setText(icon);
     } else {
@@ -212,15 +220,43 @@ export class PropertyIconManager {
         })
     );
     if (current) {
-      menu.addItem((item) =>
-        item
-          .setTitle(t.menuRemovePropertyIcon)
-          .setIcon('trash')
-          .onClick(() => this.setIconForProperty(file, key, ''))
-      );
+      // Removal only writes to the note's own folder, so it can only clear an
+      // icon defined *there*. An inherited value (from a parent folder) can't be
+      // removed from here — keep the item visible but disabled, and explain why.
+      const owned = this.isOwnedHere(file, key);
+      menu.addItem((item) => {
+        item.setTitle(t.menuRemovePropertyIcon).setIcon('trash');
+        if (owned) {
+          item.onClick(() => this.setIconForProperty(file, key, ''));
+        } else {
+          item.setDisabled(true);
+        }
+      });
+      if (!owned) {
+        menu.addItem((item) =>
+          item
+            .setTitle(t.menuPropertyIconInherited)
+            .setIcon('info')
+            .setDisabled(true)
+        );
+      }
     }
     // On mobile, Menu renders itself as a bottom sheet regardless of position.
     menu.showAtPosition(pos);
+  }
+
+  /** The single folder that this note's property-icon edits write to (`''` = root). */
+  private writableFolderPath(file: TFile): string {
+    return file.parent && !file.parent.isRoot() ? file.parent.path : '';
+  }
+
+  /**
+   * True if `key` is defined in the note's own writable folder (so it can be
+   * removed from here), as opposed to being inherited from a parent folder.
+   */
+  private isOwnedHere(file: TFile, key: string): boolean {
+    const own = this.cache.get(this.writableFolderPath(file));
+    return !!(own && own[key]);
   }
 
   private onMenuTrigger(evt: MouseEvent) {
@@ -299,7 +335,7 @@ export class PropertyIconManager {
 
   /** Writes (or clears) a key→icon mapping in the note's parent folder. */
   private async setIconForProperty(file: TFile, key: string, icon: string) {
-    const folder = file.parent && !file.parent.isRoot() ? file.parent.path : '';
+    const folder = this.writableFolderPath(file);
     const section =
       (await readSection<PropertyIconMap>(this.adapter, folder, NAMESPACE)) ?? {};
 

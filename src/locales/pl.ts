@@ -68,4 +68,26 @@ export const pl: LocaleStrings = {
       many: 'plikach',
       other: 'plikach',
     })}.`,
+
+  pickerTabImage: 'Obraz',
+  pickerUploadImage: 'Prześlij obraz',
+  pickerDeleteImage: 'Usuń obraz',
+  pickerImageLoadError: 'Nie udało się załadować tego obrazu.',
+  cropZoomIn: 'Powiększ',
+  cropZoomOut: 'Pomniejsz',
+  cropApply: 'Przytnij i zastosuj',
+  cropCancel: 'Anuluj',
+  menuPropertyIconInherited: 'Odziedziczone z folderu nadrzędnego',
+  settingsCustomImagesHeading: 'Obrazy niestandardowe',
+  settingsCleanupImagesName: 'Wyczyść nieużywane obrazy',
+  settingsCleanupImagesDesc:
+    'Usuwa przesłane obrazy ikon, do których nie odwołuje się już żadna notatka ani folder. Przechowywane w ukrytym folderze w katalogu konfiguracyjnym Obsidian.',
+  settingsCleanupImagesButton: 'Wyczyść',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: usunięto ${count} ${plural(L, count, {
+      one: 'nieużywany obraz',
+      few: 'nieużywane obrazy',
+      many: 'nieużywanych obrazów',
+      other: 'nieużywanych obrazów',
+    })}.`,
 };

@@ -15,6 +15,7 @@
 import { App, TFolder, setIcon, debounce } from 'obsidian';
 import { FacetIconPickerModal } from './picker-modal';
 import { isEmoji } from './emojis';
+import { isImageIcon, resolveImageSrc } from './custom-icon';
 import { readSection, writeSection } from './facet-settings';
 import { t } from './i18n';
 import type { Menu } from 'obsidian';
@@ -123,7 +124,14 @@ export class FolderIconManager {
     }
 
     iconEl.empty();
-    if (isEmoji(icon)) {
+    if (isImageIcon(icon)) {
+      iconEl.removeClass('facet-folder-emoji');
+      const src = resolveImageSrc(this.app, icon);
+      if (src) {
+        const img = iconEl.createEl('img', { cls: 'facet-icon-img' });
+        img.src = src;
+      }
+    } else if (isEmoji(icon)) {
       iconEl.addClass('facet-folder-emoji');
       iconEl.setText(icon);
     } else {

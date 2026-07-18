@@ -62,4 +62,24 @@ export const pt: LocaleStrings = {
       one: 'ficheiro',
       other: 'ficheiros',
     })}.`,
+
+  pickerTabImage: 'Imagem',
+  pickerUploadImage: 'Carregar imagem',
+  pickerDeleteImage: 'Eliminar imagem',
+  pickerImageLoadError: 'Não foi possível carregar essa imagem.',
+  cropZoomIn: 'Aumentar zoom',
+  cropZoomOut: 'Diminuir zoom',
+  cropApply: 'Recortar e aplicar',
+  cropCancel: 'Cancelar',
+  menuPropertyIconInherited: 'Herdado de uma pasta superior',
+  settingsCustomImagesHeading: 'Imagens personalizadas',
+  settingsCleanupImagesName: 'Limpar imagens não utilizadas',
+  settingsCleanupImagesDesc:
+    'Elimina as imagens de ícones carregadas que já não são referenciadas por nenhuma nota ou pasta. Guardadas numa pasta oculta dentro do diretório de configuração do Obsidian.',
+  settingsCleanupImagesButton: 'Limpar',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: ${count} ${plural(L, count, {
+      one: 'imagem não utilizada removida',
+      other: 'imagens não utilizadas removidas',
+    })}.`,
 };

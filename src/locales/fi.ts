@@ -62,4 +62,24 @@ export const fi: LocaleStrings = {
       one: 'tiedostossa',
       other: 'tiedostossa',
     })}.`,
+
+  pickerTabImage: 'Kuva',
+  pickerUploadImage: 'Lataa kuva',
+  pickerDeleteImage: 'Poista kuva',
+  pickerImageLoadError: 'Kuvaa ei voitu ladata.',
+  cropZoomIn: 'Lähennä',
+  cropZoomOut: 'Loitonna',
+  cropApply: 'Rajaa ja käytä',
+  cropCancel: 'Peruuta',
+  menuPropertyIconInherited: 'Peritty yläkansiosta',
+  settingsCustomImagesHeading: 'Mukautetut kuvat',
+  settingsCleanupImagesName: 'Siivoa käyttämättömät kuvat',
+  settingsCleanupImagesDesc:
+    'Poista ladatut kuvakekuvat, joihin ei enää viitata mistään muistiinpanosta tai kansiosta. Tallennetaan piilotettuun kansioon Obsidianin asetushakemistossa.',
+  settingsCleanupImagesButton: 'Siivoa',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: poistettiin ${count} ${plural(L, count, {
+      one: 'käyttämätön kuva',
+      other: 'käyttämätöntä kuvaa',
+    })}.`,
 };

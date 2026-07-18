@@ -51,4 +51,20 @@ export const id: LocaleStrings = {
 
   noticeMigrated: (oldKey, newKey, count) =>
     `Facet Icons: mengganti nama "${oldKey}" → "${newKey}" di ${count} berkas.`,
+
+  pickerTabImage: 'Gambar',
+  pickerUploadImage: 'Unggah gambar',
+  pickerDeleteImage: 'Hapus gambar',
+  pickerImageLoadError: 'Tidak dapat memuat gambar tersebut.',
+  cropZoomIn: 'Perbesar',
+  cropZoomOut: 'Perkecil',
+  cropApply: 'Pangkas & terapkan',
+  cropCancel: 'Batal',
+  menuPropertyIconInherited: 'Diwarisi dari folder induk',
+  settingsCustomImagesHeading: 'Gambar khusus',
+  settingsCleanupImagesName: 'Bersihkan gambar yang tidak digunakan',
+  settingsCleanupImagesDesc:
+    'Hapus gambar ikon yang diunggah yang tidak lagi dirujuk oleh catatan atau folder mana pun. Disimpan dalam folder tersembunyi di dalam direktori konfigurasi Obsidian Anda.',
+  settingsCleanupImagesButton: 'Bersihkan',
+  noticeCleanedImages: (count) => `Facet Icons: menghapus ${count} gambar yang tidak digunakan.`,
 };

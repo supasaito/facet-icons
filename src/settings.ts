@@ -1,5 +1,6 @@
-import { App, PluginSettingTab, Setting } from 'obsidian';
+import { App, Notice, PluginSettingTab, Setting } from 'obsidian';
 import FacetIconsPlugin from './main';
+import { deleteOrphans } from './custom-icon';
 import { t } from './i18n';
 
 export interface FacetIconsSettings {
@@ -197,6 +198,28 @@ export class FacetIconsSettingTab extends PluginSettingTab {
             this.plugin.settings.mergeAncestors = value;
             await this.plugin.saveSettings();
             this.plugin.propertyIcons.refresh();
+          })
+      );
+
+    new Setting(containerEl).setName(t.settingsCustomImagesHeading).setHeading();
+
+    new Setting(containerEl)
+      .setName(t.settingsCleanupImagesName)
+      .setDesc(t.settingsCleanupImagesDesc)
+      .addButton((button) =>
+        button
+          .setButtonText(t.settingsCleanupImagesButton)
+          .onClick(async () => {
+            button.setDisabled(true);
+            try {
+              const removed = await deleteOrphans(
+                this.app,
+                this.plugin.settings.frontmatterKey
+              );
+              new Notice(t.noticeCleanedImages(removed));
+            } finally {
+              button.setDisabled(false);
+            }
           })
       );
   }

@@ -68,4 +68,26 @@ export const uk: LocaleStrings = {
       many: 'файлах',
       other: 'файлах',
     })}.`,
+
+  pickerTabImage: 'Зображення',
+  pickerUploadImage: 'Завантажити зображення',
+  pickerDeleteImage: 'Видалити зображення',
+  pickerImageLoadError: 'Не вдалося завантажити це зображення.',
+  cropZoomIn: 'Збільшити',
+  cropZoomOut: 'Зменшити',
+  cropApply: 'Обрізати та застосувати',
+  cropCancel: 'Скасувати',
+  menuPropertyIconInherited: 'Успадковано з батьківської папки',
+  settingsCustomImagesHeading: 'Власні зображення',
+  settingsCleanupImagesName: 'Очистити невикористані зображення',
+  settingsCleanupImagesDesc:
+    'Видаляє завантажені зображення іконок, на які більше не посилається жодна нотатка чи папка. Зберігаються в прихованій папці всередині каталогу конфігурації Obsidian.',
+  settingsCleanupImagesButton: 'Очистити',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: видалено ${count} ${plural(L, count, {
+      one: 'невикористане зображення',
+      few: 'невикористані зображення',
+      many: 'невикористаних зображень',
+      other: 'невикористаних зображень',
+    })}.`,
 };

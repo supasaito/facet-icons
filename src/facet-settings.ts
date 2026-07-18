@@ -74,6 +74,18 @@ async function readFile(
   }
 }
 
+/**
+ * Reads and parses the whole settings file for a folder (null if absent/invalid).
+ * Exposes every namespace at once — useful for cross-cutting scans (e.g. finding
+ * which custom-image icons any section references).
+ */
+export async function readAllSections(
+  adapter: DataAdapter,
+  folderPath: string
+): Promise<Record<string, unknown> | null> {
+  return readFile(adapter, settingsPath(folderPath));
+}
+
 /** Reads one namespace section for a folder, or null if the section is absent. */
 export async function readSection<T extends object>(
   adapter: DataAdapter,

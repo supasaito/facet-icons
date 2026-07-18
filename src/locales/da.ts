@@ -62,4 +62,24 @@ export const da: LocaleStrings = {
       one: 'fil',
       other: 'filer',
     })}.`,
+
+  pickerTabImage: 'Billede',
+  pickerUploadImage: 'Upload billede',
+  pickerDeleteImage: 'Slet billede',
+  pickerImageLoadError: 'Kunne ikke indlæse det billede.',
+  cropZoomIn: 'Zoom ind',
+  cropZoomOut: 'Zoom ud',
+  cropApply: 'Beskær og anvend',
+  cropCancel: 'Annuller',
+  menuPropertyIconInherited: 'Arvet fra en overordnet mappe',
+  settingsCustomImagesHeading: 'Brugerdefinerede billeder',
+  settingsCleanupImagesName: 'Ryd op i ubrugte billeder',
+  settingsCleanupImagesDesc:
+    'Slet uploadede ikonbilleder, der ikke længere refereres af nogen note eller mappe. Gemmes i en skjult mappe i din Obsidian-konfigurationsmappe.',
+  settingsCleanupImagesButton: 'Ryd op',
+  noticeCleanedImages: (count) =>
+    `Facet Icons: fjernede ${count} ${plural(L, count, {
+      one: 'ubrugt billede',
+      other: 'ubrugte billeder',
+    })}.`,
 };
