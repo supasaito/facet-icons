@@ -107,6 +107,28 @@
   color: var(--text-muted);
 }
 
+/* Folder icons — same sizing as file icons, but their own classes so toggling
+   file icons off (which clears all .facet-explorer-icon) never removes them. */
+.facet-folder-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.2em;
+  height: 1em;
+  margin-right: var(--size-2-2);
+  font-size: 1em;
+  line-height: 1;
+  overflow: visible;
+}
+
+.facet-folder-icon svg {
+  width: 1em;
+  height: 1em;
+  transform: translateY(2px);
+  color: var(--text-muted);
+}
+
 /* =========================================================================
    Property-key icons (Properties panel)
    ========================================================================= */

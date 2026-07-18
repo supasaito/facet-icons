@@ -13,6 +13,10 @@ export const ru: LocaleStrings = {
   menuChangePropertyIcon: 'Изменить иконку свойства',
   menuRemovePropertyIcon: 'Убрать иконку свойства',
 
+  menuAddFolderIcon: 'Добавить иконку папки',
+  menuChangeFolderIcon: 'Изменить иконку папки',
+  menuRemoveFolderIcon: 'Убрать иконку папки',
+
   pickerSearchPlaceholder: 'Поиск эмодзи и иконок…',
   pickerTabEmoji: 'Эмодзи',
   pickerTabIcons: 'Иконки',
@@ -44,7 +48,8 @@ export const ru: LocaleStrings = {
   settingsHoverDesc:
     'Если включено, кнопка «Добавить иконку» над заголовком скрыта, пока вы не наведёте курсор на область заголовка (только для десктопа).',
   settingsExplorerName: 'Показывать иконки в файловом менеджере',
-  settingsExplorerDesc: 'Отображать иконки заметок в боковой панели файлов.',
+  settingsExplorerDesc:
+    'Отображать иконки заметок и папок в боковой панели файлов.',
   settingsTabsName: 'Показывать иконки во вкладках',
   settingsTabsDesc: 'Отображать иконки заметок в заголовках вкладок.',
   settingsHidePropName: 'Скрыть свойство иконки на странице',

@@ -9,7 +9,8 @@ Icons are stored in the note's frontmatter, so they travel with your notes and s
 ## Features
 
 - 🎨 **Big icon above the note title**, like Notion — click it to change, hover to add.
-- 🗂️ **Icons in the file explorer** next to the file name.
+- 🗂️ **Icons in the file explorer** next to file and folder names.
+- 📁 **Custom folder icons**, set from the folder's right-click menu.
 - 🔖 **Icons in tab headers**.
 - 😀 **Full emoji set** (~1,850 emojis) with real keyword search.
 - ✨ **All Lucide icons** that Obsidian ships with, searchable by name.
@@ -25,7 +26,7 @@ Icons are stored in the note's frontmatter, so they travel with your notes and s
 There are several ways to set an icon:
 
 - **Click the icon area above the note title** (hover over the title to reveal the “Add icon” button).
-- **Right-click a file** in the file explorer or a tab header → **Add icon / Change icon**.
+- **Right-click a file** in the file explorer or a tab header → **Add icon / Change icon** (right-click a **folder** for its own icon).
 - **Command palette** → **Facet Icons: Open icon picker for current note**.
 
 In the picker you can switch between the **Emoji** and **Icons** tabs, search by keyword, and remove the current icon.
@@ -47,6 +48,21 @@ icon: lucide-rocket
 ```
 
 You can type these by hand too — both native emoji characters and Lucide icon ids (e.g. `lucide-star`) are supported.
+
+## Folder icons
+
+Folders can have their own icon too, shown next to the folder name in the file explorer.
+
+- **Right-click a folder** in the file explorer → **Add / Change / Remove folder icon** → pick an emoji or Lucide icon.
+
+A folder's icon is stored in that folder's own hidden `.facet-settings.yaml`, so it travels with the folder when you move or rename it:
+
+```yaml
+folder:
+  icon: 📁
+```
+
+Folder icons follow the same **Show icons in file explorer** setting as file icons.
 
 ## Property icons
 
@@ -76,7 +92,7 @@ By default a folder **inherits** property icons from its parent folders (a deepe
 | **Migrate existing notes when the key changes** | When enabled, renaming the key rewrites the property in every note that uses the old key (icon values are preserved). Shows how many notes would be affected. Off by default. |
 | **Icon size** | Size of the icon shown above the note title (32–64 px). |
 | **Show “Add icon” button on hover only** | Keeps the “Add icon” button hidden until you hover over the title area (desktop only). |
-| **Show icons in file explorer** | Toggles the icons in the file explorer sidebar. |
+| **Show icons in file explorer** | Toggles the note and folder icons in the file explorer sidebar. |
 | **Show icons in tab headers** | Toggles the icons in tab headers. |
 | **Hide icon property on the page** | Hides the icon property from the note's Properties view (the value is kept, just not displayed). |
 | **Show custom property icons** | Toggles the per-folder icons shown next to frontmatter property keys. |

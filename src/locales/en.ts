@@ -13,6 +13,10 @@ export const en: Translations = {
   menuChangePropertyIcon: 'Change property icon',
   menuRemovePropertyIcon: 'Remove property icon',
 
+  menuAddFolderIcon: 'Add folder icon',
+  menuChangeFolderIcon: 'Change folder icon',
+  menuRemoveFolderIcon: 'Remove folder icon',
+
   pickerSearchPlaceholder: 'Search emojis and icons…',
   pickerTabEmoji: 'Emoji',
   pickerTabIcons: 'Icons',
@@ -45,7 +49,8 @@ export const en: Translations = {
   settingsHoverDesc:
     'When enabled, the "Add icon" button above the note title stays hidden until you hover over the title area (desktop only).',
   settingsExplorerName: 'Show icons in file explorer',
-  settingsExplorerDesc: 'Display the note icons in the file explorer sidebar.',
+  settingsExplorerDesc:
+    'Display note and folder icons in the file explorer sidebar.',
   settingsTabsName: 'Show icons in tab headers',
   settingsTabsDesc: 'Display the note icons in the tab headers.',
   settingsHidePropName: 'Hide icon property on the page',

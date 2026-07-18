@@ -12,6 +12,11 @@ export interface Translations {
   menuChangePropertyIcon: string;
   menuRemovePropertyIcon: string;
 
+  // Folder-icon context menu
+  menuAddFolderIcon: string;
+  menuChangeFolderIcon: string;
+  menuRemoveFolderIcon: string;
+
   // Picker modal
   pickerSearchPlaceholder: string;
   pickerTabEmoji: string;

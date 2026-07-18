@@ -1,7 +1,8 @@
-import { Plugin, MarkdownView, WorkspaceLeaf, TFile, FileView, setIcon, debounce, Notice } from 'obsidian';
+import { Plugin, MarkdownView, WorkspaceLeaf, TFile, TFolder, FileView, setIcon, debounce, Notice } from 'obsidian';
 import { FacetIconsSettings, DEFAULT_SETTINGS, FacetIconsSettingTab } from './settings';
 import { FacetIconPickerModal } from './picker-modal';
 import { PropertyIconManager } from './property-icons';
+import { FolderIconManager } from './folder-icons';
 import { onSettingsChanged } from './facet-settings';
 import { isEmoji } from './emojis';
 import { t } from './i18n';
@@ -11,6 +12,9 @@ export default class FacetIconsPlugin extends Plugin {
 
   /** Manages per-folder custom icons for frontmatter property keys. */
   propertyIcons!: PropertyIconManager;
+
+  /** Manages custom icons shown next to folders in the file explorer. */
+  folderIcons!: FolderIconManager;
 
   /** Debounced full refresh, used for high-frequency workspace events. */
   private scheduleUpdate = debounce(() => this.updateAllViews(), 100, true);
@@ -24,6 +28,9 @@ export default class FacetIconsPlugin extends Plugin {
     // Property-key icons (a separate layer from the document icon).
     this.propertyIcons = new PropertyIconManager(this);
     this.propertyIcons.register();
+
+    // Folder icons in the file explorer.
+    this.folderIcons = new FolderIconManager(this);
 
     // Register setting tab
     this.addSettingTab(new FacetIconsSettingTab(this.app, this));
@@ -46,7 +53,10 @@ export default class FacetIconsPlugin extends Plugin {
     );
     // Watch hand-edits to any .facet-settings.yaml across the vault.
     this.registerEvent(
-      onSettingsChanged(this.app.vault, () => this.propertyIcons.handleExternalChange())
+      onSettingsChanged(this.app.vault, () => {
+        this.propertyIcons.handleExternalChange();
+        this.folderIcons.handleExternalChange();
+      })
     );
     this.registerEvent(
       this.app.vault.on('rename', (file, oldPath) => {
@@ -54,6 +64,10 @@ export default class FacetIconsPlugin extends Plugin {
           // If a file is renamed, clean up the old path in explorer and update the new one
           this.removeExplorerIconForPath(oldPath);
           this.updateIconForFile(file);
+        } else if (file instanceof TFolder) {
+          // A folder move/rename carries its settings file along; drop stale
+          // path-keyed cache entries and re-render.
+          this.folderIcons.handleExternalChange();
         }
       })
     );
@@ -61,6 +75,8 @@ export default class FacetIconsPlugin extends Plugin {
       this.app.vault.on('delete', (file) => {
         if (file instanceof TFile) {
           this.removeExplorerIconForPath(file.path);
+        } else if (file instanceof TFolder) {
+          this.folderIcons.handleExternalChange();
         }
       })
     );
@@ -69,6 +85,10 @@ export default class FacetIconsPlugin extends Plugin {
     // since Obsidian routes both through the 'file-menu' event.
     this.registerEvent(
       this.app.workspace.on('file-menu', (menu, file) => {
+        if (file instanceof TFolder) {
+          this.folderIcons.addMenuItems(menu, file);
+          return;
+        }
         if (!(file instanceof TFile) || file.extension !== 'md') return;
         const currentIcon = this.getIconForFile(file);
         menu.addItem((item) => {
@@ -133,6 +153,7 @@ export default class FacetIconsPlugin extends Plugin {
     this.restoreAllTabIcons();
     this.restoreAllExplorerIcons();
     this.propertyIcons.restoreAll();
+    this.folderIcons.restoreAll();
     this.propertyStyleEl?.remove();
     this.propertyStyleEl = null;
   }
@@ -236,6 +257,7 @@ export default class FacetIconsPlugin extends Plugin {
     });
 
     this.updateAllExplorerIcons();
+    this.folderIcons.refresh();
   }
 
   /**
