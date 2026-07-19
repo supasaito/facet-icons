@@ -95,4 +95,18 @@ export const cs: LocaleStrings = {
       many: 'nepoužívaných obrázků',
       other: 'nepoužívaných obrázků',
     })}.`,
+  menuRemoveIcon: 'Odebrat ikonu',
+  menuAddPropertyIcon: 'Přidat ikonu vlastnosti',
+  menuChangePropertyIcon: 'Změnit ikonu vlastnosti',
+  menuRemovePropertyIcon: 'Odebrat ikonu vlastnosti',
+  menuAddFolderIcon: 'Přidat ikonu složky',
+  menuChangeFolderIcon: 'Změnit ikonu složky',
+  menuRemoveFolderIcon: 'Odebrat ikonu složky',
+  settingsPropertyIconsHeading: 'Ikony vlastností',
+  settingsPropertyIconsName: 'Zobrazit vlastní ikony vlastností',
+  settingsPropertyIconsDesc:
+    'Přiřaďte vlastnostem frontmatter vlastní ikony pro jednotlivé složky. Klikněte pravým tlačítkem na ikonu vlastnosti a nastavte ji. Mapování se ukládají do skrytého souboru ".facet-settings.yaml" uvnitř složky, který lze upravovat ručně.',
+  settingsMergeAncestorsName: 'Dědit ikony vlastností z nadřazených složek',
+  settingsMergeAncestorsDesc:
+    'Když je ZAPNUTO, složka dědí ikony vlastností ze svých nadřazených složek (hlubší složka je přepíše a kořen trezoru funguje jako globální výchozí hodnota). Když je VYPNUTO, použije se pouze nejbližší složka poznámky s nastavením.',
 };

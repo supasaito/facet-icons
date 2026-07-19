@@ -84,4 +84,18 @@ export const fr: LocaleStrings = {
       one: 'image inutilisée supprimée',
       other: 'images inutilisées supprimées',
     })}.`,
+  menuRemoveIcon: 'Retirer l’icône',
+  menuAddPropertyIcon: 'Ajouter une icône de propriété',
+  menuChangePropertyIcon: 'Changer l’icône de propriété',
+  menuRemovePropertyIcon: 'Retirer l’icône de propriété',
+  menuAddFolderIcon: 'Ajouter une icône de dossier',
+  menuChangeFolderIcon: 'Changer l’icône de dossier',
+  menuRemoveFolderIcon: 'Retirer l’icône de dossier',
+  settingsPropertyIconsHeading: 'Icônes de propriété',
+  settingsPropertyIconsName: 'Afficher des icônes de propriété personnalisées',
+  settingsPropertyIconsDesc:
+    'Attribuez des icônes personnalisées aux propriétés frontmatter, par dossier. Faites un clic droit sur l’icône d’une propriété pour en définir une. Les associations sont stockées dans un fichier caché et modifiable à la main ".facet-settings.yaml" à l’intérieur du dossier.',
+  settingsMergeAncestorsName: 'Hériter les icônes de propriété des dossiers parents',
+  settingsMergeAncestorsDesc:
+    'Lorsque activé, un dossier hérite des icônes de propriété de ses dossiers parents (un dossier plus profond les remplace, et la racine du coffre-fort sert de valeur par défaut globale). Lorsque désactivé, seul le dossier le plus proche de la note ayant des paramètres s’applique.',
 };

@@ -82,4 +82,18 @@ export const nl: LocaleStrings = {
       one: 'afbeelding',
       other: 'afbeeldingen',
     })} verwijderd.`,
+  menuRemoveIcon: 'Pictogram verwijderen',
+  menuAddPropertyIcon: 'Eigenschapspictogram toevoegen',
+  menuChangePropertyIcon: 'Eigenschapspictogram wijzigen',
+  menuRemovePropertyIcon: 'Eigenschapspictogram verwijderen',
+  menuAddFolderIcon: 'Mappictogram toevoegen',
+  menuChangeFolderIcon: 'Mappictogram wijzigen',
+  menuRemoveFolderIcon: 'Mappictogram verwijderen',
+  settingsPropertyIconsHeading: 'Eigenschapspictogrammen',
+  settingsPropertyIconsName: 'Aangepaste eigenschapspictogrammen tonen',
+  settingsPropertyIconsDesc:
+    'Geef frontmatter-eigenschappen per map aangepaste pictogrammen. Klik met de rechtermuisknop op het pictogram van een eigenschap om er een in te stellen. De koppelingen worden opgeslagen in een verborgen, met de hand bewerkbaar bestand ".facet-settings.yaml" in de map.',
+  settingsMergeAncestorsName: 'Eigenschapspictogrammen overnemen van bovenliggende mappen',
+  settingsMergeAncestorsDesc:
+    'Indien AAN neemt een map de eigenschapspictogrammen over van zijn bovenliggende mappen (een diepere map overschrijft ze, en de kluis-hoofdmap fungeert als globale standaard). Indien UIT geldt alleen de dichtstbijzijnde map van de notitie met instellingen.',
 };

@@ -82,4 +82,18 @@ export const sv: LocaleStrings = {
       one: 'oanvänd bild',
       other: 'oanvända bilder',
     })}.`,
+  menuRemoveIcon: 'Ta bort ikon',
+  menuAddPropertyIcon: 'Lägg till egenskapsikon',
+  menuChangePropertyIcon: 'Ändra egenskapsikon',
+  menuRemovePropertyIcon: 'Ta bort egenskapsikon',
+  menuAddFolderIcon: 'Lägg till mappikon',
+  menuChangeFolderIcon: 'Ändra mappikon',
+  menuRemoveFolderIcon: 'Ta bort mappikon',
+  settingsPropertyIconsHeading: 'Egenskapsikoner',
+  settingsPropertyIconsName: 'Visa anpassade egenskapsikoner',
+  settingsPropertyIconsDesc:
+    'Ge frontmatter-egenskaper anpassade ikoner per mapp. Högerklicka på en egenskaps ikon för att ange en. Mappningar lagras i en dold, handredigerbar ".facet-settings.yaml" inuti mappen.',
+  settingsMergeAncestorsName: 'Ärv egenskapsikoner från överordnade mappar',
+  settingsMergeAncestorsDesc:
+    'När PÅ ärver en mapp egenskapsikoner från sina överordnade mappar (en djupare mapp åsidosätter dem, och valvets rot fungerar som en global standard). När AV gäller endast den närmaste mappen med inställningar för anteckningen.',
 };

@@ -82,4 +82,18 @@ export const pt: LocaleStrings = {
       one: 'imagem não utilizada removida',
       other: 'imagens não utilizadas removidas',
     })}.`,
+  menuRemoveIcon: 'Remover ícone',
+  menuAddPropertyIcon: 'Adicionar ícone de propriedade',
+  menuChangePropertyIcon: 'Alterar ícone de propriedade',
+  menuRemovePropertyIcon: 'Remover ícone de propriedade',
+  menuAddFolderIcon: 'Adicionar ícone de pasta',
+  menuChangeFolderIcon: 'Alterar ícone de pasta',
+  menuRemoveFolderIcon: 'Remover ícone de pasta',
+  settingsPropertyIconsHeading: 'Ícones de propriedade',
+  settingsPropertyIconsName: 'Mostrar ícones de propriedade personalizados',
+  settingsPropertyIconsDesc:
+    'Atribua ícones personalizados às propriedades do frontmatter por pasta. Clique com o botão direito no ícone de uma propriedade para definir um. As associações são guardadas num ficheiro oculto e editável à mão ".facet-settings.yaml" dentro da pasta.',
+  settingsMergeAncestorsName: 'Herdar os ícones de propriedade das pastas superiores',
+  settingsMergeAncestorsDesc:
+    'Quando ATIVO, uma pasta herda os ícones de propriedade das suas pastas superiores (uma pasta mais profunda substitui-os e a raiz do cofre funciona como predefinição global). Quando INATIVO, aplica-se apenas a pasta mais próxima da nota que tenha definições.',
 };

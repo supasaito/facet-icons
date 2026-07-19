@@ -66,4 +66,18 @@ export const zh: LocaleStrings = {
     '删除不再被任何笔记或文件夹引用的已上传图标图片。存储在 Obsidian 配置目录内的隐藏文件夹中。',
   settingsCleanupImagesButton: '清理',
   noticeCleanedImages: (count) => `Facet Icons：已删除 ${count} 张未使用的图片。`,
+  menuRemoveIcon: '移除图标',
+  menuAddPropertyIcon: '添加属性图标',
+  menuChangePropertyIcon: '更改属性图标',
+  menuRemovePropertyIcon: '移除属性图标',
+  menuAddFolderIcon: '添加文件夹图标',
+  menuChangeFolderIcon: '更改文件夹图标',
+  menuRemoveFolderIcon: '移除文件夹图标',
+  settingsPropertyIconsHeading: '属性图标',
+  settingsPropertyIconsName: '显示自定义属性图标',
+  settingsPropertyIconsDesc:
+    '为 frontmatter 属性按文件夹设置自定义图标。右键点击某个属性的图标即可设置。映射关系存储在文件夹内一个隐藏且可手动编辑的 ".facet-settings.yaml" 文件中。',
+  settingsMergeAncestorsName: '从上级文件夹继承属性图标',
+  settingsMergeAncestorsDesc:
+    '开启后，文件夹会从其上级文件夹继承属性图标（更深层的文件夹会覆盖它们，而库根目录充当全局默认值）。关闭时，仅应用笔记最近的、带有设置的文件夹。',
 };

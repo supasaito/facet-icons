@@ -67,4 +67,18 @@ export const ja: LocaleStrings = {
     'どのノートやフォルダーからも参照されなくなった、アップロード済みのアイコン画像を削除します。Obsidian の設定ディレクトリ内の隠しフォルダーに保存されています。',
   settingsCleanupImagesButton: 'クリーンアップ',
   noticeCleanedImages: (count) => `Facet Icons: 未使用の画像を ${count} 件削除しました。`,
+  menuRemoveIcon: 'アイコンを削除',
+  menuAddPropertyIcon: 'プロパティアイコンを追加',
+  menuChangePropertyIcon: 'プロパティアイコンを変更',
+  menuRemovePropertyIcon: 'プロパティアイコンを削除',
+  menuAddFolderIcon: 'フォルダーアイコンを追加',
+  menuChangeFolderIcon: 'フォルダーアイコンを変更',
+  menuRemoveFolderIcon: 'フォルダーアイコンを削除',
+  settingsPropertyIconsHeading: 'プロパティアイコン',
+  settingsPropertyIconsName: 'カスタムプロパティアイコンを表示',
+  settingsPropertyIconsDesc:
+    'フロントマターのプロパティにフォルダーごとのカスタムアイコンを設定します。プロパティのアイコンを右クリックして設定できます。マッピングはフォルダー内の隠しファイルで手動編集可能な ".facet-settings.yaml" に保存されます。',
+  settingsMergeAncestorsName: '親フォルダーからプロパティアイコンを継承',
+  settingsMergeAncestorsDesc:
+    'オンの場合、フォルダーは親フォルダーからプロパティアイコンを継承します（より深いフォルダーがそれらを上書きし、Vault のルートがグローバルの既定値として機能します）。オフの場合、ノートに最も近い設定を持つフォルダーのみが適用されます。',
 };

@@ -82,4 +82,18 @@ export const fi: LocaleStrings = {
       one: 'käyttämätön kuva',
       other: 'käyttämätöntä kuvaa',
     })}.`,
+  menuRemoveIcon: 'Poista kuvake',
+  menuAddPropertyIcon: 'Lisää ominaisuuden kuvake',
+  menuChangePropertyIcon: 'Vaihda ominaisuuden kuvake',
+  menuRemovePropertyIcon: 'Poista ominaisuuden kuvake',
+  menuAddFolderIcon: 'Lisää kansion kuvake',
+  menuChangeFolderIcon: 'Vaihda kansion kuvake',
+  menuRemoveFolderIcon: 'Poista kansion kuvake',
+  settingsPropertyIconsHeading: 'Ominaisuuksien kuvakkeet',
+  settingsPropertyIconsName: 'Näytä mukautetut ominaisuuksien kuvakkeet',
+  settingsPropertyIconsDesc:
+    'Anna frontmatter-ominaisuuksille mukautetut kuvakkeet kansiokohtaisesti. Napsauta ominaisuuden kuvaketta hiiren oikealla painikkeella asettaaksesi sen. Määritykset tallennetaan piilotettuun, käsin muokattavaan ".facet-settings.yaml"-tiedostoon kansion sisällä.',
+  settingsMergeAncestorsName: 'Peri ominaisuuksien kuvakkeet yläkansioista',
+  settingsMergeAncestorsDesc:
+    'Kun PÄÄLLÄ, kansio perii ominaisuuksien kuvakkeet yläkansioistaan (syvempi kansio korvaa ne, ja holvin juuri toimii globaalina oletuksena). Kun POIS, käytetään vain muistiinpanoa lähinnä olevaa kansiota, jolla on asetukset.',
 };

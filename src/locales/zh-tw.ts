@@ -5,6 +5,15 @@ export const zhTW: LocaleStrings = {
 
   menuAddIcon: '新增圖示',
   menuChangeIcon: '變更圖示',
+  menuRemoveIcon: '移除圖示',
+
+  menuAddPropertyIcon: '新增屬性圖示',
+  menuChangePropertyIcon: '變更屬性圖示',
+  menuRemovePropertyIcon: '移除屬性圖示',
+
+  menuAddFolderIcon: '新增資料夾圖示',
+  menuChangeFolderIcon: '變更資料夾圖示',
+  menuRemoveFolderIcon: '移除資料夾圖示',
 
   pickerSearchPlaceholder: '搜尋表情符號與圖示…',
   pickerTabEmoji: '表情符號',
@@ -42,6 +51,14 @@ export const zhTW: LocaleStrings = {
   settingsTabsDesc: '在分頁標題中顯示筆記圖示。',
   settingsHidePropName: '在頁面中隱藏圖示屬性',
   settingsHidePropDesc: '在筆記的「屬性」檢視中隱藏圖示屬性，以免頁面雜亂。',
+  settingsPropertyIconsHeading: '屬性圖示',
+  settingsPropertyIconsName: '顯示自訂屬性圖示',
+  settingsPropertyIconsDesc:
+    '為 frontmatter 屬性設定每個資料夾的自訂圖示。在屬性的圖示上按右鍵即可設定。對應關係儲存在資料夾內一個隱藏、可手動編輯的「.facet-settings.yaml」中。',
+  settingsMergeAncestorsName: '從上層資料夾繼承屬性圖示',
+  settingsMergeAncestorsDesc:
+    '開啟後，資料夾會從其上層資料夾繼承屬性圖示（較深的資料夾會覆寫，儲存庫根目錄則作為全域預設）。關閉時，僅套用筆記最接近且具有設定的資料夾。',
+
   settingsMigrateName: '變更鍵時遷移現有筆記',
   settingsMigrateDesc:
     '開啟後，重新命名上方的鍵會重新命名所有使用舊鍵的筆記中的該屬性（圖示值會保留）。關閉時，新鍵僅適用於未來的變更，現有屬性維持不變。',

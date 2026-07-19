@@ -84,4 +84,18 @@ export const es: LocaleStrings = {
       one: 'imagen no utilizada eliminada',
       other: 'imágenes no utilizadas eliminadas',
     })}.`,
+  menuRemoveIcon: 'Quitar icono',
+  menuAddPropertyIcon: 'Añadir icono de propiedad',
+  menuChangePropertyIcon: 'Cambiar icono de propiedad',
+  menuRemovePropertyIcon: 'Quitar icono de propiedad',
+  menuAddFolderIcon: 'Añadir icono de carpeta',
+  menuChangeFolderIcon: 'Cambiar icono de carpeta',
+  menuRemoveFolderIcon: 'Quitar icono de carpeta',
+  settingsPropertyIconsHeading: 'Iconos de propiedad',
+  settingsPropertyIconsName: 'Mostrar iconos de propiedad personalizados',
+  settingsPropertyIconsDesc:
+    'Asigna iconos personalizados a las propiedades del frontmatter por carpeta. Haz clic derecho en el icono de una propiedad para establecer uno. Las asignaciones se guardan en un archivo oculto y editable a mano ".facet-settings.yaml" dentro de la carpeta.',
+  settingsMergeAncestorsName: 'Heredar los iconos de propiedad de las carpetas superiores',
+  settingsMergeAncestorsDesc:
+    'Cuando está activado, una carpeta hereda los iconos de propiedad de sus carpetas superiores (una carpeta más profunda los anula, y la raíz de la bóveda actúa como valor predeterminado global). Cuando está desactivado, solo se aplica la carpeta más cercana a la nota que tenga ajustes.',
 };

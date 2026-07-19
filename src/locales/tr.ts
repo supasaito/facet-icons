@@ -79,4 +79,18 @@ export const tr: LocaleStrings = {
       one: 'görsel',
       other: 'görsel',
     })} kaldırıldı.`,
+  menuRemoveIcon: 'Simgeyi kaldır',
+  menuAddPropertyIcon: 'Özellik simgesi ekle',
+  menuChangePropertyIcon: 'Özellik simgesini değiştir',
+  menuRemovePropertyIcon: 'Özellik simgesini kaldır',
+  menuAddFolderIcon: 'Klasör simgesi ekle',
+  menuChangeFolderIcon: 'Klasör simgesini değiştir',
+  menuRemoveFolderIcon: 'Klasör simgesini kaldır',
+  settingsPropertyIconsHeading: 'Özellik simgeleri',
+  settingsPropertyIconsName: 'Özel özellik simgelerini göster',
+  settingsPropertyIconsDesc:
+    'Frontmatter özelliklerine klasör başına özel simgeler verin. Bir özelliğin simgesine sağ tıklayarak simge belirleyin. Eşlemeler, klasörün içinde gizli ve elle düzenlenebilir bir ".facet-settings.yaml" dosyasında saklanır.',
+  settingsMergeAncestorsName: 'Özellik simgelerini üst klasörlerden devral',
+  settingsMergeAncestorsDesc:
+    'AÇIK olduğunda, bir klasör özellik simgelerini üst klasörlerinden devralır (daha derin bir klasör bunları geçersiz kılar ve kasa kökü genel varsayılan görevi görür). KAPALI olduğunda, yalnızca notun ayarları olan en yakın klasörü uygulanır.',
 };

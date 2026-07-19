@@ -83,4 +83,18 @@ export const it: LocaleStrings = {
       one: 'immagine inutilizzata rimossa',
       other: 'immagini inutilizzate rimosse',
     })}.`,
+  menuRemoveIcon: 'Rimuovi icona',
+  menuAddPropertyIcon: 'Aggiungi icona proprietà',
+  menuChangePropertyIcon: 'Cambia icona proprietà',
+  menuRemovePropertyIcon: 'Rimuovi icona proprietà',
+  menuAddFolderIcon: 'Aggiungi icona cartella',
+  menuChangeFolderIcon: 'Cambia icona cartella',
+  menuRemoveFolderIcon: 'Rimuovi icona cartella',
+  settingsPropertyIconsHeading: 'Icone proprietà',
+  settingsPropertyIconsName: 'Mostra icone proprietà personalizzate',
+  settingsPropertyIconsDesc:
+    'Assegna icone personalizzate alle proprietà del frontmatter per cartella. Fai clic destro sull’icona di una proprietà per impostarne una. Le associazioni sono memorizzate in un file nascosto e modificabile a mano ".facet-settings.yaml" all’interno della cartella.',
+  settingsMergeAncestorsName: 'Eredita le icone proprietà dalle cartelle superiori',
+  settingsMergeAncestorsDesc:
+    'Se ATTIVO, una cartella eredita le icone proprietà dalle sue cartelle superiori (una cartella più profonda le sovrascrive e la radice della cassaforte funge da valore predefinito globale). Se DISATTIVO, si applica solo la cartella più vicina alla nota che ha impostazioni.',
 };

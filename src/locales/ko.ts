@@ -67,4 +67,18 @@ export const ko: LocaleStrings = {
     '어떤 노트나 폴더에서도 더 이상 참조되지 않는 업로드된 아이콘 이미지를 삭제합니다. Obsidian 설정 디렉터리 내의 숨김 폴더에 저장됩니다.',
   settingsCleanupImagesButton: '정리',
   noticeCleanedImages: (count) => `Facet Icons: 사용하지 않는 이미지 ${count}개를 삭제했습니다.`,
+  menuRemoveIcon: '아이콘 제거',
+  menuAddPropertyIcon: '속성 아이콘 추가',
+  menuChangePropertyIcon: '속성 아이콘 변경',
+  menuRemovePropertyIcon: '속성 아이콘 제거',
+  menuAddFolderIcon: '폴더 아이콘 추가',
+  menuChangeFolderIcon: '폴더 아이콘 변경',
+  menuRemoveFolderIcon: '폴더 아이콘 제거',
+  settingsPropertyIconsHeading: '속성 아이콘',
+  settingsPropertyIconsName: '사용자 지정 속성 아이콘 표시',
+  settingsPropertyIconsDesc:
+    '프론트매터 속성에 폴더별 사용자 지정 아이콘을 지정합니다. 속성의 아이콘을 마우스 오른쪽 버튼으로 클릭하여 설정하세요. 매핑은 폴더 내의 숨겨진, 수동으로 편집 가능한 ".facet-settings.yaml" 파일에 저장됩니다.',
+  settingsMergeAncestorsName: '상위 폴더에서 속성 아이콘 상속',
+  settingsMergeAncestorsDesc:
+    '켜면 폴더가 상위 폴더에서 속성 아이콘을 상속합니다 (더 깊은 폴더가 이를 재정의하며, 보관함 루트가 전역 기본값 역할을 합니다). 끄면 노트에서 가장 가까운, 설정이 있는 폴더만 적용됩니다.',
 };

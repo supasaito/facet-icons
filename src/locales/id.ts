@@ -67,4 +67,18 @@ export const id: LocaleStrings = {
     'Hapus gambar ikon yang diunggah yang tidak lagi dirujuk oleh catatan atau folder mana pun. Disimpan dalam folder tersembunyi di dalam direktori konfigurasi Obsidian Anda.',
   settingsCleanupImagesButton: 'Bersihkan',
   noticeCleanedImages: (count) => `Facet Icons: menghapus ${count} gambar yang tidak digunakan.`,
+  menuRemoveIcon: 'Hapus ikon',
+  menuAddPropertyIcon: 'Tambah ikon properti',
+  menuChangePropertyIcon: 'Ubah ikon properti',
+  menuRemovePropertyIcon: 'Hapus ikon properti',
+  menuAddFolderIcon: 'Tambah ikon folder',
+  menuChangeFolderIcon: 'Ubah ikon folder',
+  menuRemoveFolderIcon: 'Hapus ikon folder',
+  settingsPropertyIconsHeading: 'Ikon properti',
+  settingsPropertyIconsName: 'Tampilkan ikon properti khusus',
+  settingsPropertyIconsDesc:
+    'Beri properti frontmatter ikon khusus per folder. Klik kanan ikon sebuah properti untuk menetapkannya. Pemetaan disimpan dalam berkas ".facet-settings.yaml" tersembunyi yang dapat disunting manual di dalam folder.',
+  settingsMergeAncestorsName: 'Warisi ikon properti dari folder induk',
+  settingsMergeAncestorsDesc:
+    'Jika AKTIF, sebuah folder mewarisi ikon properti dari folder induknya (folder yang lebih dalam menggantinya, dan akar vault berfungsi sebagai default global). Jika NONAKTIF, hanya folder terdekat dengan pengaturan dari catatan yang berlaku.',
 };

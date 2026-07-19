@@ -91,4 +91,18 @@ export const ar: LocaleStrings = {
       many: 'صورةً غير مستخدمة',
       other: 'صورة غير مستخدمة',
     })}.`,
+  menuRemoveIcon: 'إزالة الأيقونة',
+  menuAddPropertyIcon: 'إضافة أيقونة خاصية',
+  menuChangePropertyIcon: 'تغيير أيقونة الخاصية',
+  menuRemovePropertyIcon: 'إزالة أيقونة الخاصية',
+  menuAddFolderIcon: 'إضافة أيقونة مجلد',
+  menuChangeFolderIcon: 'تغيير أيقونة المجلد',
+  menuRemoveFolderIcon: 'إزالة أيقونة المجلد',
+  settingsPropertyIconsHeading: 'أيقونات الخصائص',
+  settingsPropertyIconsName: 'إظهار أيقونات خصائص مخصّصة',
+  settingsPropertyIconsDesc:
+    'امنح خصائص الـ frontmatter أيقونات مخصّصة لكل مجلد. انقر بزر الفأرة الأيمن على أيقونة الخاصية لتعيين واحدة. تُخزَّن الارتباطات في ملف مخفي قابل للتحرير يدويًا باسم ".facet-settings.yaml" داخل المجلد.',
+  settingsMergeAncestorsName: 'وراثة أيقونات الخصائص من المجلدات الأصلية',
+  settingsMergeAncestorsDesc:
+    'عند التفعيل، يرث المجلد أيقونات الخصائص من مجلداته الأصلية (يتجاوزها مجلد أعمق، ويعمل جذر القبو كإعداد افتراضي عام). عند الإيقاف، ينطبق فقط أقرب مجلد للملاحظة يحتوي على إعدادات.',
 };

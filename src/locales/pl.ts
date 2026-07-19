@@ -90,4 +90,18 @@ export const pl: LocaleStrings = {
       many: 'nieużywanych obrazów',
       other: 'nieużywanych obrazów',
     })}.`,
+  menuRemoveIcon: 'Usuń ikonę',
+  menuAddPropertyIcon: 'Dodaj ikonę właściwości',
+  menuChangePropertyIcon: 'Zmień ikonę właściwości',
+  menuRemovePropertyIcon: 'Usuń ikonę właściwości',
+  menuAddFolderIcon: 'Dodaj ikonę folderu',
+  menuChangeFolderIcon: 'Zmień ikonę folderu',
+  menuRemoveFolderIcon: 'Usuń ikonę folderu',
+  settingsPropertyIconsHeading: 'Ikony właściwości',
+  settingsPropertyIconsName: 'Pokaż niestandardowe ikony właściwości',
+  settingsPropertyIconsDesc:
+    'Nadaj właściwościom frontmatter niestandardowe ikony dla poszczególnych folderów. Kliknij prawym przyciskiem myszy ikonę właściwości, aby ją ustawić. Mapowania są przechowywane w ukrytym, edytowalnym ręcznie pliku ".facet-settings.yaml" wewnątrz folderu.',
+  settingsMergeAncestorsName: 'Dziedzicz ikony właściwości z folderów nadrzędnych',
+  settingsMergeAncestorsDesc:
+    'Gdy WŁĄCZONE, folder dziedziczy ikony właściwości ze swoich folderów nadrzędnych (głębszy folder je zastępuje, a katalog główny skarbca działa jako domyślne ustawienie globalne). Gdy WYŁĄCZONE, stosowany jest tylko najbliższy folder notatki z ustawieniami.',
 };

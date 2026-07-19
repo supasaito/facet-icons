@@ -82,4 +82,18 @@ export const no: LocaleStrings = {
       one: 'ubrukt bilde',
       other: 'ubrukte bilder',
     })}.`,
+  menuRemoveIcon: 'Fjern ikon',
+  menuAddPropertyIcon: 'Legg til egenskapsikon',
+  menuChangePropertyIcon: 'Endre egenskapsikon',
+  menuRemovePropertyIcon: 'Fjern egenskapsikon',
+  menuAddFolderIcon: 'Legg til mappeikon',
+  menuChangeFolderIcon: 'Endre mappeikon',
+  menuRemoveFolderIcon: 'Fjern mappeikon',
+  settingsPropertyIconsHeading: 'Egenskapsikoner',
+  settingsPropertyIconsName: 'Vis egendefinerte egenskapsikoner',
+  settingsPropertyIconsDesc:
+    'Gi frontmatter-egenskaper egendefinerte ikoner per mappe. Høyreklikk på en egenskaps ikon for å angi en. Tilordninger lagres i en skjult ".facet-settings.yaml" som kan redigeres manuelt, inne i mappen.',
+  settingsMergeAncestorsName: 'Arv egenskapsikoner fra overordnede mapper',
+  settingsMergeAncestorsDesc:
+    'Når PÅ arver en mappe egenskapsikoner fra sine overordnede mapper (en dypere mappe overstyrer dem, og hvelvets rot fungerer som en global standard). Når AV gjelder bare den nærmeste mappen med innstillinger for notatet.',
 };

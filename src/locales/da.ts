@@ -82,4 +82,18 @@ export const da: LocaleStrings = {
       one: 'ubrugt billede',
       other: 'ubrugte billeder',
     })}.`,
+  menuRemoveIcon: 'Fjern ikon',
+  menuAddPropertyIcon: 'Tilføj egenskabsikon',
+  menuChangePropertyIcon: 'Skift egenskabsikon',
+  menuRemovePropertyIcon: 'Fjern egenskabsikon',
+  menuAddFolderIcon: 'Tilføj mappeikon',
+  menuChangeFolderIcon: 'Skift mappeikon',
+  menuRemoveFolderIcon: 'Fjern mappeikon',
+  settingsPropertyIconsHeading: 'Egenskabsikoner',
+  settingsPropertyIconsName: 'Vis brugerdefinerede egenskabsikoner',
+  settingsPropertyIconsDesc:
+    'Giv frontmatter-egenskaber brugerdefinerede ikoner pr. mappe. Højreklik på en egenskabs ikon for at angive et. Tilknytninger gemmes i en skjult ".facet-settings.yaml", der kan redigeres manuelt, inde i mappen.',
+  settingsMergeAncestorsName: 'Nedarv egenskabsikoner fra overordnede mapper',
+  settingsMergeAncestorsDesc:
+    'Når TIL nedarver en mappe egenskabsikoner fra sine overordnede mapper (en dybere mappe tilsidesætter dem, og boksens rod fungerer som en global standard). Når FRA gælder kun den nærmeste mappe med indstillinger for noten.',
 };

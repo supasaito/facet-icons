@@ -83,4 +83,18 @@ export const de: LocaleStrings = {
       one: 'Bild',
       other: 'Bilder',
     })} entfernt.`,
+  menuRemoveIcon: 'Symbol entfernen',
+  menuAddPropertyIcon: 'Eigenschaftssymbol hinzufügen',
+  menuChangePropertyIcon: 'Eigenschaftssymbol ändern',
+  menuRemovePropertyIcon: 'Eigenschaftssymbol entfernen',
+  menuAddFolderIcon: 'Ordnersymbol hinzufügen',
+  menuChangeFolderIcon: 'Ordnersymbol ändern',
+  menuRemoveFolderIcon: 'Ordnersymbol entfernen',
+  settingsPropertyIconsHeading: 'Eigenschaftssymbole',
+  settingsPropertyIconsName: 'Eigene Eigenschaftssymbole anzeigen',
+  settingsPropertyIconsDesc:
+    'Gib Frontmatter-Eigenschaften pro Ordner eigene Symbole. Klicke mit der rechten Maustaste auf das Symbol einer Eigenschaft, um eines festzulegen. Die Zuordnungen werden in einer versteckten, von Hand bearbeitbaren ".facet-settings.yaml" im Ordner gespeichert.',
+  settingsMergeAncestorsName: 'Eigenschaftssymbole von übergeordneten Ordnern erben',
+  settingsMergeAncestorsDesc:
+    'Wenn EIN, erbt ein Ordner die Eigenschaftssymbole von seinen übergeordneten Ordnern (ein tieferer Ordner überschreibt sie, und das Vault-Stammverzeichnis dient als globale Vorgabe). Wenn AUS, gilt nur der nächstgelegene Ordner der Notiz mit Einstellungen.',
 };
