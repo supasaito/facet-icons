@@ -12,11 +12,16 @@
  * the native type-icon and add our own child, so removing the override cleanly
  * restores Obsidian's own icon.
  */
-import { App, TFile, Menu, MarkdownView, Platform, setIcon, debounce } from 'obsidian';
+import { App, TFile, Menu, MarkdownView, setIcon, debounce } from 'obsidian';
 import { FacetIconPickerModal } from './picker-modal';
 import { isEmoji } from './emojis';
 import { isImageIcon, resolveImageSrc } from './custom-icon';
 import { readSection, writeSection, folderChainForFile } from './facet-settings';
+import {
+  installFacetPropertyMenuTrigger,
+  registerFacetPropertyMenu,
+  FacetPropertyMenuContext,
+} from './facet-property-menu';
 import { t } from './i18n';
 import type FacetIconsPlugin from './main';
 
@@ -42,16 +47,6 @@ export class PropertyIconManager {
    */
   private observers = new Map<HTMLElement, MutationObserver>();
 
-  /** Hold time (ms) that turns a mobile touch into a long-press. */
-  private static readonly LONG_PRESS_MS = 400;
-  /** Movement (px) past which a mobile touch is a scroll, not a press. */
-  private static readonly MOVE_TOLERANCE = 10;
-
-  private pressTimer: number | null = null;
-  private pressStart: { x: number; y: number } | null = null;
-  /** Set when a long-press fires, to swallow the click that ends the touch. */
-  private suppressClick = false;
-
   constructor(private plugin: FacetIconsPlugin) {}
 
   private get app(): App {
@@ -62,19 +57,17 @@ export class PropertyIconManager {
     return this.app.vault.adapter;
   }
 
-  /** Registers the input listeners (auto-removed on unload). */
+  /**
+   * Installs the shared property-icon menu trigger and contributes this
+   * plugin's items. The trigger and contributor are pooled with any other
+   * facet-* plugin so a single merged menu opens on the icon (see
+   * `facet-property-menu.ts`).
+   */
   register() {
-    if (Platform.isMobile) {
-      // No right-click on mobile: a tap keeps Obsidian's native type menu, a
-      // long-press opens ours. Capture phase throughout.
-      this.plugin.registerDomEvent(document, 'touchstart', (e) => this.onTouchStart(e), true);
-      this.plugin.registerDomEvent(document, 'touchmove', (e) => this.onTouchMove(e), true);
-      this.plugin.registerDomEvent(document, 'touchend', () => this.cancelPress(), true);
-      this.plugin.registerDomEvent(document, 'click', (e) => this.onMobileClick(e), true);
-    } else {
-      // Desktop: right-click, before Obsidian's own (fires-once) property handler.
-      this.plugin.registerDomEvent(document, 'contextmenu', (e) => this.onMenuTrigger(e), true);
-    }
+    installFacetPropertyMenuTrigger(this.plugin, this.app);
+    this.plugin.register(
+      registerFacetPropertyMenu((menu, ctx) => this.buildMenu(menu, ctx))
+    );
   }
 
   // ---- data --------------------------------------------------------------
@@ -229,19 +222,10 @@ export class PropertyIconManager {
 
   // ---- editing -----------------------------------------------------------
 
-  /** Resolves the property key + owning file for an icon element, if any. */
-  private targetFor(iconEl: Element): { file: TFile; key: string } | null {
-    const key = iconEl
-      .closest('.metadata-property')
-      ?.getAttribute('data-property-key');
-    const file = this.fileForElement(iconEl as HTMLElement);
-    return key && file ? { file, key } : null;
-  }
-
-  /** Builds and shows the property-icon menu at a screen position. */
-  private openPropertyMenu(file: TFile, key: string, pos: { x: number; y: number }) {
+  /** Adds this plugin's items to the shared property-icon menu. */
+  private buildMenu(menu: Menu, ctx: FacetPropertyMenuContext) {
+    const { file, key } = ctx;
     const current = this.resolve(file)[key] ?? '';
-    const menu = new Menu();
     menu.addItem((item) =>
       item
         .setTitle(current ? t.menuChangePropertyIcon : t.menuAddPropertyIcon)
@@ -277,8 +261,6 @@ export class PropertyIconManager {
         );
       }
     }
-    // On mobile, Menu renders itself as a bottom sheet regardless of position.
-    menu.showAtPosition(pos);
   }
 
   /** The single folder that this note's property-icon edits write to (`''` = root). */
@@ -293,80 +275,6 @@ export class PropertyIconManager {
   private isOwnedHere(file: TFile, key: string): boolean {
     const own = this.cache.get(this.writableFolderPath(file));
     return !!(own && own[key]);
-  }
-
-  private onMenuTrigger(evt: MouseEvent) {
-    const iconEl = (evt.target as HTMLElement | null)?.closest(
-      '.metadata-property-icon'
-    );
-    if (!iconEl) return;
-    const target = this.targetFor(iconEl);
-    if (!target) return;
-
-    // Take over from Obsidian's native property handler entirely.
-    evt.preventDefault();
-    evt.stopPropagation();
-    this.openPropertyMenu(target.file, target.key, { x: evt.clientX, y: evt.clientY });
-  }
-
-  // ---- mobile: long-press -----------------------------------------------
-
-  private onTouchStart(evt: TouchEvent) {
-    this.cancelPress();
-    this.suppressClick = false;
-    const touch = evt.touches[0];
-    const iconEl = (evt.target as HTMLElement | null)?.closest(
-      '.metadata-property-icon'
-    );
-    if (!touch || !iconEl) return;
-    const target = this.targetFor(iconEl);
-    if (!target) return;
-
-    const x = touch.clientX;
-    const y = touch.clientY;
-    this.pressStart = { x, y };
-    this.pressTimer = window.setTimeout(() => {
-      this.pressTimer = null;
-      this.suppressClick = true;
-      this.openPropertyMenu(target.file, target.key, { x, y });
-    }, PropertyIconManager.LONG_PRESS_MS);
-  }
-
-  private onTouchMove(evt: TouchEvent) {
-    const touch = evt.touches[0];
-    if (this.pressTimer == null || !this.pressStart || !touch) return;
-    const dx = touch.clientX - this.pressStart.x;
-    const dy = touch.clientY - this.pressStart.y;
-    const tol = PropertyIconManager.MOVE_TOLERANCE;
-    if (dx * dx + dy * dy > tol * tol) this.cancelPress();
-  }
-
-  private cancelPress() {
-    if (this.pressTimer != null) window.clearTimeout(this.pressTimer);
-    this.pressTimer = null;
-    this.pressStart = null;
-  }
-
-  private onMobileClick(evt: MouseEvent) {
-    if (!this.suppressClick) return;
-    this.suppressClick = false;
-    if ((evt.target as HTMLElement | null)?.closest('.metadata-property-icon')) {
-      evt.preventDefault();
-      evt.stopPropagation();
-    }
-  }
-
-  /** Finds the file whose property panel contains `el` (falls back to active). */
-  private fileForElement(el: HTMLElement): TFile | null {
-    let found: TFile | null = null;
-    this.app.workspace.iterateAllLeaves((leaf) => {
-      if (found) return;
-      const view = leaf.view;
-      if (view instanceof MarkdownView && view.file && view.contentEl.contains(el)) {
-        found = view.file;
-      }
-    });
-    return found ?? this.app.workspace.getActiveFile();
   }
 
   /** Writes (or clears) a key→icon mapping in the note's parent folder. */

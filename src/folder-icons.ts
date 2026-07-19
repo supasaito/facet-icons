@@ -17,6 +17,7 @@ import { FacetIconPickerModal } from './picker-modal';
 import { isEmoji } from './emojis';
 import { isImageIcon, resolveImageSrc } from './custom-icon';
 import { readSection, writeSection } from './facet-settings';
+import { FACET_MENU_SECTION } from './facet-property-menu';
 import { t } from './i18n';
 import type { Menu } from 'obsidian';
 import type FacetIconsPlugin from './main';
@@ -163,6 +164,7 @@ export class FolderIconManager {
 
     menu.addItem((item) =>
       item
+        .setSection(FACET_MENU_SECTION)
         .setTitle(current ? t.menuChangeFolderIcon : t.menuAddFolderIcon)
         .setIcon('smile')
         .onClick(() => {
@@ -178,6 +180,7 @@ export class FolderIconManager {
     if (current) {
       menu.addItem((item) =>
         item
+          .setSection(FACET_MENU_SECTION)
           .setTitle(t.menuRemoveFolderIcon)
           .setIcon('trash')
           .onClick(() => this.setIcon(folder, ''))

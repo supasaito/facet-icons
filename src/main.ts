@@ -4,6 +4,7 @@ import { FacetIconPickerModal } from './picker-modal';
 import { PropertyIconManager } from './property-icons';
 import { FolderIconManager } from './folder-icons';
 import { onSettingsChanged } from './facet-settings';
+import { FACET_MENU_SECTION } from './facet-property-menu';
 import { isEmoji } from './emojis';
 import { isImageIcon, resolveImageSrc } from './custom-icon';
 import { t } from './i18n';
@@ -94,6 +95,7 @@ export default class FacetIconsPlugin extends Plugin {
         const currentIcon = this.getIconForFile(file);
         menu.addItem((item) => {
           item
+            .setSection(FACET_MENU_SECTION)
             .setTitle(currentIcon ? t.menuChangeIcon : t.menuAddIcon)
             .setIcon('smile')
             .onClick(() => {
@@ -108,6 +110,7 @@ export default class FacetIconsPlugin extends Plugin {
         if (currentIcon) {
           menu.addItem((item) => {
             item
+              .setSection(FACET_MENU_SECTION)
               .setTitle(t.menuRemoveIcon)
               .setIcon('trash')
               .onClick(() => this.setIconForFile(file, ''));
