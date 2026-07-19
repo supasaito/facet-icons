@@ -15,6 +15,17 @@ import { t } from './i18n';
 const MIN_ZOOM = 0.3;
 const MAX_ZOOM = 6;
 
+/** Corner style baked into the exported PNG (transparent corners). */
+export type Rounding = 'square' | 'slight' | 'round';
+
+/** Corner radius of the "slight" option, as a fraction of the icon size. */
+const SLIGHT_RATIO = 0.22;
+
+/** CSS border-radius for a rounding option (used for the live preview). */
+function roundingCss(r: Rounding): string {
+  return r === 'round' ? '50%' : r === 'slight' ? `${SLIGHT_RATIO * 100}%` : '0';
+}
+
 export interface CropViewCallbacks {
   onApply: (blob: Blob) => void;
   onCancel: () => void;
@@ -37,6 +48,10 @@ export class CropView {
   private dragPointerId: number | null = null;
   private dragStartX = 0;
   private dragStartY = 0;
+
+  /** Corner style baked into the exported icon. */
+  private rounding: Rounding = 'square';
+  private readonly roundingBtns = new Map<Rounding, HTMLElement>();
 
   constructor(
     private readonly host: HTMLElement,
@@ -81,6 +96,8 @@ export class CropView {
     zoomOut.addEventListener('click', () => this.setZoom(this.zoom - 0.2));
     zoomIn.addEventListener('click', () => this.setZoom(this.zoom + 0.2));
 
+    this.buildRoundingControls();
+
     const footer = this.host.createDiv('facet-crop-footer');
     const cancel = footer.createEl('button', { text: t.cropCancel });
     cancel.addEventListener('click', () => this.cb.onCancel());
@@ -93,6 +110,32 @@ export class CropView {
   }
 
   private sliderEl!: HTMLInputElement;
+
+  /** Three shape buttons (square / rounded / circle) that preview live. */
+  private buildRoundingControls() {
+    const row = this.host.createDiv('facet-crop-rounding');
+    const options: { id: Rounding; label: string }[] = [
+      { id: 'square', label: t.cropCornersSquare },
+      { id: 'slight', label: t.cropCornersRounded },
+      { id: 'round', label: t.cropCornersCircle },
+    ];
+    for (const { id, label } of options) {
+      const btn = row.createEl('button', { cls: 'facet-crop-shape-btn' });
+      btn.setAttribute('aria-label', label);
+      const shape = btn.createSpan('facet-crop-shape');
+      shape.style.borderRadius = roundingCss(id);
+      btn.addEventListener('click', () => this.setRounding(id));
+      this.roundingBtns.set(id, btn);
+    }
+    this.setRounding('square');
+  }
+
+  private setRounding(r: Rounding) {
+    this.rounding = r;
+    this.roundingBtns.forEach((btn, id) => btn.toggleClass('is-active', id === r));
+    // WYSIWYG: round the square viewport the same way the export is clipped.
+    this.stageEl.style.borderRadius = roundingCss(r);
+  }
 
   private attachPointerHandlers() {
     const stage = this.stageEl;
@@ -181,10 +224,44 @@ export class CropView {
     const cx = EXPORT_SIZE / 2 + this.offsetX * r;
     const cy = EXPORT_SIZE / 2 + this.offsetY * r;
 
+    // Clip to the chosen corner style so the exported PNG carries it (with
+    // transparent corners), rather than relying on CSS at render time.
+    ctx.save();
+    this.clipToRounding(ctx, EXPORT_SIZE);
     ctx.drawImage(this.image, cx - dw / 2, cy - dh / 2, dw, dh);
+    ctx.restore();
 
     canvas.toBlob((blob) => {
       if (blob) this.cb.onApply(blob);
     }, 'image/png');
   }
+
+  private clipToRounding(ctx: CanvasRenderingContext2D, size: number) {
+    if (this.rounding === 'square') return;
+    ctx.beginPath();
+    if (this.rounding === 'round') {
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+    } else {
+      roundRectPath(ctx, 0, 0, size, size, SLIGHT_RATIO * size);
+    }
+    ctx.clip();
+  }
+}
+
+/** Adds a rounded-rectangle sub-path (radius clamped to half the shorter side). */
+function roundRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
 }

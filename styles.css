@@ -449,6 +449,40 @@
   color: var(--text-normal);
 }
 
+.facet-crop-rounding {
+  display: flex;
+  justify-content: center;
+  gap: var(--size-4-3);
+  margin-top: var(--size-4-3);
+}
+
+.facet-crop-shape-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-2-2);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.facet-crop-shape {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--text-muted);
+  box-sizing: border-box;
+}
+
+.facet-crop-shape-btn:hover .facet-crop-shape {
+  border-color: var(--text-normal);
+}
+
+.facet-crop-shape-btn.is-active .facet-crop-shape {
+  border-color: var(--interactive-accent);
+  background-color: var(--interactive-accent);
+}
+
 .facet-crop-footer {
   display: flex;
   justify-content: flex-end;

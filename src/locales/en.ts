@@ -36,6 +36,9 @@ export const en: Translations = {
   cropZoomOut: 'Zoom out',
   cropApply: 'Crop & apply',
   cropCancel: 'Cancel',
+  cropCornersSquare: 'Square corners',
+  cropCornersRounded: 'Rounded corners',
+  cropCornersCircle: 'Circle',
 
   categories: {
     smileys_people: 'Smileys & People',

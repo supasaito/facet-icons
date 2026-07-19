@@ -35,6 +35,9 @@ export const ru: LocaleStrings = {
   cropZoomOut: 'Отдалить',
   cropApply: 'Обрезать и применить',
   cropCancel: 'Отмена',
+  cropCornersSquare: 'Прямые углы',
+  cropCornersRounded: 'Скруглённые углы',
+  cropCornersCircle: 'Круг',
 
   categories: {
     smileys_people: 'Смайлы и люди',

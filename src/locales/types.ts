@@ -37,6 +37,9 @@ export interface Translations {
   cropZoomOut: string;
   cropApply: string;
   cropCancel: string;
+  cropCornersSquare: string;
+  cropCornersRounded: string;
+  cropCornersCircle: string;
 
   // Emoji category display names (keyed by dataset category id)
   categories: Record<string, string>;
